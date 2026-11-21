@@ -2,6 +2,38 @@
 
 Entradas de la más reciente a la más antigua. Formato y obligatoriedad: ver [REGLA-documentacion-de-cambios.md](REGLA-documentacion-de-cambios.md).
 
+## 2026-11-21 · Herramientas de contexto para los agentes
+- **Quién:** Codex
+- **Qué cambió:** consulta de historias, RNF y decisiones por ID con referencias de origen y modo de validación, integrada en el flujo.
+- **Por qué:** entregar a cada rol solo el contexto que necesita.
+- **Archivos afectados:** `agentes/simbio-entrega/`, habilidad instalada y `doc/agentes-simbio.md`.
+- **Documentos actualizados:** `decisiones/04-software-firmware-y-datos.md` (S16).
+- **Pendiente derivado:** ninguno.
+
+## 2026-11-21 · Agente de evaluación de herramientas
+- **Quién:** Codex
+- **Qué cambió:** se añadió `simbio_herramientas` al flujo para investigar opciones y recomendar herramientas con fuentes verificables.
+- **Por qué:** dar a planeación evidencia sobre compatibilidad, esfuerzo y costos para decisiones abiertas.
+- **Archivos afectados:** `agentes/roles/herramientas.toml`, `.codex/agents/herramientas.toml`, ambas copias de `simbio-entrega/SKILL.md` y `doc/agentes-simbio.md`.
+- **Documentos actualizados:** `decisiones/04-software-firmware-y-datos.md` (S15).
+- **Pendiente derivado:** evaluar las opciones Android cuando se solicite la comparación.
+
+## 2026-11-21 · Flujo de agentes para la web y app
+- **Quién:** Codex
+- **Qué cambió:** cinco perfiles, una habilidad coordinadora y una guía por tramos y un borrador del panel en vivo con contrato y matriz de QA.
+- **Por qué:** mantener un contrato común y reutilizar contexto entre planeación, desarrollo y pruebas.
+- **Archivos afectados:** `agentes/`, `.codex/agents/`, `.agents/skills/`, `doc/agentes-simbio.md`, `doc/panel-en-vivo-spec.md`, `doc/README.md`.
+- **Documentos actualizados:** `decisiones/04-software-firmware-y-datos.md` (S14).
+- **Pendiente derivado:** revisar la SPEC y los casos del panel en vivo. Confirmar la herramienta Android antes de implementar ese canal.
+
+## 2026-11-21 · Contexto e historias de usuario de la web y la app
+- **Quién:** Claude (a pedido de Karen)
+- **Qué cambió:** se creó `doc/contexto-app-historias-de-usuario.md`: contexto de SIMBIO (problema, objetivos P15, hipótesis, materias, equipo, plazo), proceso y ciclo de vida del lote, semáforo y máscara de alarmas con textos para la interfaz, datos de Supabase disponibles, actores, alcance y fuera de alcance, 16 historias de usuario en 4 épicas con criterios Dado/Cuando/Entonces y prioridad A/B/C, 8 requisitos no funcionales y preguntas abiertas.
+- **Por qué:** Karen pidió un archivo con el contexto de SIMBIO y las historias de usuario de la aplicación.
+- **Archivos afectados:** `doc/contexto-app-historias-de-usuario.md` (nuevo), `doc/README.md`
+- **Documentos actualizados:** `decisiones/04-software-firmware-y-datos.md` (S13, propuesta), `decisiones/07-pendientes-y-preguntas.md`
+- **Pendiente derivado:** revisar y aprobar las historias; elegir herramienta de la app y hosting de la web; decidir la tabla de mediciones de referencia (HU-014).
+
 ## 2026-11-19 · Artículo final único para AyC e IoT y revisión de pendientes
 - **Quién:** Claude (a pedido de Karen)
 - **Qué cambió:** se redactó el artículo final en el doc "SIMBIO – Artículo final (AyC e IoT)" (https://claude.ai/artifact/BhhSUsCaAyeT1CUjog75z5), un solo texto para las dos materias: título inscrito en EAiFi, autores Karen y Camila, resumen de ~199 palabras + 5 palabras clave, abstract, introducción con los objetivos textuales (P15), trabajos relacionados (Tabla 1), metodología (protocolo, Figura 1 de arquitectura, hardware 10 L sin ADS1115 ni RTC, modelo FOPDT estimado por balance de energía: τ ≈ 3,7 h y K ≈ 10 °C con UA ≈ 2,5 W/°C; PI por ventana con SIMC; Supabase, Modbus TCP y LabVIEW; comparación de plataformas con criterios técnicos, prácticos y éticos; protocolo de pruebas y métricas), resultados con tablas listas para llenar (marcadas [dato]), discusión con limitaciones, conclusiones y 49 referencias APA 7. Se agregaron cuatro referencias que no estaban en la biblioteca: Skogestad (2003), Modbus Organization (2012), Supabase (s. f.) y Google Firebase (s. f.). Reemplaza al borrador SIMBIO_Articulo_Borrador.docx (que no está en la carpeta).

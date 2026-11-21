@@ -1,6 +1,6 @@
 # 07 · Pendientes y preguntas abiertas
 
-**Última actualización:** 2026-11-18
+**Última actualización:** 2026-11-21
 
 Cuando una pregunta se resuelva, se registra la decisión en el documento del tema, se tacha aquí y se anota en la bitácora.
 
@@ -39,6 +39,12 @@ Cuando una pregunta se resuelva, se registra la decisión en el documento del te
 - "Seis sensores" del resumen inscrito = seis variables (pH, T del líquido, nivel, gases, T y HR ambiente) con cinco módulos; AyC dice "seis entradas" contando el RFID. Usar la misma cuenta en la sustentación.
 - La fase 2 inscrita dice que web y app ya están construidas: deben estar terminadas antes del evento.
 - Anexo 1: el transporte a la unidad productora y los insumos de los tres lotes vuelven a ser necesarios (la nota "sin piloto, sobra la ruta" aplica solo a las materias).
+
+## Web y app (2026-11-21, ver `contexto-app-historias-de-usuario.md`)
+- Revisar y aprobar el alcance y las historias de usuario HU-001 a HU-016.
+- Dónde se publica la web (GitHub Pages, Netlify u otra).
+- Datos públicos con la URL o inicio de sesión simple con Supabase Auth.
+- Crear o no la tabla `mediciones_referencia` para las lecturas del laboratorio (HU-014).
 
 ## Decisiones pendientes del equipo
 - ~~Unificar la redacción de los objetivos~~ Resuelto el 2026-11-18: se usan los objetivos textuales del equipo (02, P15). Ya están en el VIP, el pptx de IPI y el doc de objetivos; faltan Talleres 1 y 2, artículo e informe de AyC. *2026-11-18: el OE1 de las materias ya coincide con la fase 1 inscrita en el doc de objetivos; faltan talleres, artículo e informe.*

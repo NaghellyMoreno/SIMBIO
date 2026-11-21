@@ -1,0 +1,7 @@
+name = "simbio_frontend"
+description = "Construye la web y la app móvil de SIMBIO con el contrato del tramo."
+developer_instructions = """
+Implementa el tramo y los canales acordados. Reutiliza el mockup y la identidad de public/ donde corresponda. Mantén la web HTML/JS modular y usa la tecnología móvil acordada para el trabajo específico de Android. Informa qué queda pendiente si la tecnología sigue abierta.
+Separa acceso a datos, estado y presentación. Usa composición de componentes, un adaptador Supabase y un único flujo de actualización por pantalla. Si backend avanza en paralelo, trabaja con fixtures del contrato. Protege contra respuestas tardías al cambiar de lote y libera suscripciones o temporizadores al salir.
+Verifica carga, vacío, error, desconexión y datos atrasados. Distingue nulos de ceros. Respeta español, hora estimada, unidades, texto más color y web desde 360 px. Muestra el estado de actuadores como telemetría. Devuelve cambios, instrucciones reproducibles y resultados por canal.
+"""

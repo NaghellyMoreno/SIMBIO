@@ -1,6 +1,6 @@
 # 04 · Software: firmware, simulación, base de datos y frontend
 
-**Estado:** vigente · **Última actualización:** 2026-11-18
+**Estado:** vigente · **Última actualización:** 2026-11-21
 **Código:** `Simulacion/` (ver `Simulacion/README.md`)
 
 ## Decisiones
@@ -18,6 +18,10 @@
 | S10 | Semáforo: verde OK, amarillo aviso, rojo + buzzer crítico. Alarmas como máscara de bits (ver README) | 2026-11-13 | — |
 | S11 | Frontend: **web (HTML/JS) + app** (MIT App Inventor o Flutter) leyendo `ultima_lectura` | 2026-11-05 | Pendiente de construir; falta elegir la herramienta de la app |
 | S12 | **Sketches de prueba por tramo** en `Simulacion/pruebas_por_tramo/` (T02 a T09). Entregan los valores de `config.h`: `RELE_ACTIVO_ALTO` (8a), `DIST_SENSOR_FONDO_CM` y `AREA_TANQUE_CM2` (5), `SERVO_CERRADO_GRAD`/`SERVO_ABIERTO_GRAD` (9), `DOSIS_ABIERTA_MS` real (11). El firmware principal pasa a `SIMBIO_SIM 0` en el tramo 10 | 2026-11-18 | Montaje paso a paso (guía de montaje por tramos) |
+| S13 | **Alcance propuesto de web y app** en [../contexto-app-historias-de-usuario.md](../contexto-app-historias-de-usuario.md): solo lectura de Supabase (panel en vivo, semáforo y alarmas, histórico, gráficas, eventos, CSV, completitud) más observaciones del lote; **sin órdenes al prototipo** (el control queda en el ESP32 y la consigna en LabVIEW por Modbus). 16 historias (HU-001 a HU-016) con prioridad A/B/C según M3. *Propuesta: pendiente de revisión del equipo* | 2026-11-21 | Pedido de Karen; precisa S11 |
+| S14 | Desarrollo por tramos con un contrato verificable por tramo. Ver [Agentes para construir SIMBIO](../agentes-simbio.md). | 2026-11-21 | Alinear planeación, implementación y QA con el material del curso y evitar duplicar contexto |
+| S15 | Agente de evaluación de herramientas para las decisiones tecnológicas abiertas. Entrega la comparación y sus fuentes a planeación. | 2026-11-21 | Evaluar compatibilidad, costo y esfuerzo antes de adoptar herramientas |
+| S16 | Consultas locales por IDs y traspasos con referencias entre agentes. Ver [herramientas de contexto](../agentes-simbio.md#herramientas-para-reducir-contexto). | 2026-11-21 | Reducir el volumen de requisitos y resultados repetidos entre etapas |
 
 ## Parámetros de control (prototipo real; ajustables en `config.h`)
 | Parámetro | Real | Wokwi |
