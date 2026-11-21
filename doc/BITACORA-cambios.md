@@ -2,6 +2,14 @@
 
 Entradas de la más reciente a la más antigua. Formato y obligatoriedad: ver [REGLA-documentacion-de-cambios.md](REGLA-documentacion-de-cambios.md).
 
+## 2026-11-21 · Prototipos visuales de la web y la app
+- **Quién:** Codex
+- **Qué cambió:** Se incorporaron el prototipo interactivo, las vistas de escritorio y móvil y los archivos de identidad visual.
+- **Por qué:** Compartir una referencia visual de la web y la app.
+- **Archivos afectados:** `public/`.
+- **Documentos actualizados:** `decisiones/04-software-firmware-y-datos.md` (S17).
+- **Pendiente derivado:** ninguno.
+
 ## 2026-11-21 · Herramientas de contexto para los agentes
 - **Quién:** Codex
 - **Qué cambió:** consulta de historias, RNF y decisiones por ID con referencias de origen y modo de validación, integrada en el flujo.

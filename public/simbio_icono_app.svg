@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Icono SIMBIO">
+<defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#1a6b56"/><stop offset="1" stop-color="#0a3e35"/></linearGradient><linearGradient id="w" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#b4e17d"/><stop offset="1" stop-color="#49b68b"/></linearGradient></defs>
+<rect width="512" height="512" rx="118" fill="url(#g)"/>
+<path d="M256 62C193 139 134 212 134 294a122 122 0 0 0 244 0C378 212 319 139 256 62Z" stroke="#E8F8D7" stroke-width="20" fill="none" stroke-linejoin="round"/>
+<path d="M160 293c34-21 64-9 93 6 30 15 64 15 99-5v18a96 96 0 0 1-192 0Z" fill="url(#w)"/>
+<path d="M254 299v-92" stroke="#e9ffd4" stroke-width="9" stroke-linecap="round"/>
+<path d="M253 224c-41-2-53-29-50-52 35 1 60 21 50 52Z" fill="#a9e57b"/>
+<path d="M255 224c13-37 34-56 62-57-4 37-23 56-62 57Z" fill="#d1ef95"/>
+<path d="M191 315c13-22 31-10 34 6 2 13 20 9 24 23 5 18-9 27-21 15-11-11-22-8-32-21-7-8-9-15-5-23Z" fill="none" stroke="#ecffde" stroke-width="8"/>
+<circle cx="299" cy="347" r="11" fill="#eaffdf"/><circle cx="331" cy="321" r="8" fill="#eaffdf"/><circle cx="187" cy="290" r="7" fill="#eaffdf"/>
+<path d="M327 263h43" stroke="#d6efbc" stroke-width="8" stroke-linecap="round"/><circle cx="379" cy="263" r="13" fill="#a2d779"/>
+</svg>

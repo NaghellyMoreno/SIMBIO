@@ -22,6 +22,7 @@
 | S14 | Desarrollo por tramos con un contrato verificable por tramo. Ver [Agentes para construir SIMBIO](../agentes-simbio.md). | 2026-11-21 | Alinear planeación, implementación y QA con el material del curso y evitar duplicar contexto |
 | S15 | Agente de evaluación de herramientas para las decisiones tecnológicas abiertas. Entrega la comparación y sus fuentes a planeación. | 2026-11-21 | Evaluar compatibilidad, costo y esfuerzo antes de adoptar herramientas |
 | S16 | Consultas locales por IDs y traspasos con referencias entre agentes. Ver [herramientas de contexto](../agentes-simbio.md#herramientas-para-reducir-contexto). | 2026-11-21 | Reducir el volumen de requisitos y resultados repetidos entre etapas |
+| S17 | El directorio [public/](../../public/) contiene el prototipo visual de web y móvil, sus vistas previas, la paleta y los archivos de marca. | 2026-11-21 | Compartir una referencia visual de la web y la app. |
 
 ## Parámetros de control (prototipo real; ajustables en `config.h`)
 | Parámetro | Real | Wokwi |

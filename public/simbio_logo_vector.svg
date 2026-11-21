@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="360" viewBox="0 0 1140 360" role="img" aria-label="SIMBIO — Bioinsumos, IoT y trazabilidad">
+<defs>
+ <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#0D5144"/><stop offset="1" stop-color="#0A3E38"/></linearGradient>
+ <linearGradient id="bio" x1="0" x2="1" y1="1" y2="0"><stop offset="0" stop-color="#239D72"/><stop offset="1" stop-color="#88C750"/></linearGradient>
+</defs>
+<g transform="translate(42 18)">
+ <path d="M142 10 C92 70 37 137 37 198 A105 105 0 0 0 247 198 C247 137 192 70 142 10 Z" fill="none" stroke="url(#bg)" stroke-width="17" stroke-linejoin="round"/>
+ <path d="M74 141 Q103 115 123 127 Q143 111 161 127 Q184 104 206 138" stroke="#229D75" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+ <path d="M62 195 Q110 176 142 200 Q175 216 225 193 L225 207 Q211 281 144 284 Q79 284 62 213 Z" fill="url(#bio)" />
+ <path d="M144 199 L144 155" stroke="#D5F4B1" stroke-width="6" stroke-linecap="round"/>
+ <path d="M145 158 C112 147 116 126 112 119 C136 116 151 136 145 158 Z" fill="#A7D36F"/>
+ <path d="M146 155 C164 124 181 123 190 121 C189 145 171 159 146 155 Z" fill="#BEE685"/>
+ <g fill="none" stroke="#E9FFDA" stroke-width="6" stroke-linecap="round"><path d="M93 211 c10 -14 21 -5 22 8 c2 11 11 18 21 17 c11 -1 19 10 12 20 c-7 10 -21 3 -24 -6 c-4 -11 -16 -9 -22 -15 c-10 -8 -13 -17 -9 -24Z"/></g>
+ <g fill="#E9FFDA"><circle cx="83" cy="211" r="6"/><circle cx="184" cy="248" r="6"/><circle cx="199" cy="219" r="4.5"/></g>
+ <path d="M204 164 H239" stroke="#0A5144" stroke-width="8" stroke-linecap="round"/><circle cx="248" cy="164" r="11" fill="#0A5144"/><circle cx="248" cy="164" r="4" fill="#F5FAF3"/>
+ <path d="M206 184 H232" stroke="#0A5144" stroke-width="7" stroke-linecap="round"/><circle cx="241" cy="184" r="9" fill="#0A5144"/>
+</g>
+<g transform="translate(333 0)">
+ <text x="0" y="211" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="155" letter-spacing="-8" fill="#0C5145">SIMBIO</text>
+ <path d="M188 67 C199 42 224 36 240 42 C231 65 215 73 188 67Z" fill="#91C548"/>
+ <text x="7" y="263" font-family="Arial, Helvetica, sans-serif" font-size="28" letter-spacing="8" fill="#26675A" font-weight="600">BIOINSUMOS · IOT · TRAZABILIDAD</text>
+</g>
+</svg>
