@@ -1,6 +1,6 @@
 # Agentes para construir SIMBIO
 
-El chat principal coordina seis especialistas. La unidad de trabajo es un tramo con historias y requisitos identificados, un contrato de datos y casos de aceptación. Se parte de [las historias propuestas](contexto-app-historias-de-usuario.md), [las decisiones vigentes](decisiones/04-software-firmware-y-datos.md) y [el esquema SQL](../Simulacion/supabase/esquema.sql).
+El chat principal coordina seis especialistas. La unidad de trabajo es un tramo con historias y requisitos identificados, un contrato de datos y casos de aceptación. Se parte de [las historias propuestas](contexto-app-historias-de-usuario.md), [las decisiones vigentes](decisiones/04-software-firmware-y-datos.md) y [el esquema SQL](../supabase/esquema.sql).
 
 | Etapa | Agente | Entrega al siguiente rol |
 |---|---|---|
@@ -19,7 +19,7 @@ En un chat de Codex abierto en este repositorio, usa:
 
 El [borrador del panel en vivo](panel-en-vivo-spec.md) contiene el contrato inicial, los casos propuestos y las decisiones abiertas.
 
-También puedes pedir un solo rol para un cambio puntual. Los archivos de respaldo están en [agentes/roles](../agentes/roles/) y [simbio-entrega](../agentes/simbio-entrega/SKILL.md). Codex carga los roles desde `.codex/agents/` y la habilidad desde `.agents/skills/simbio-entrega/`. Si la habilidad aún no aparece en la sesión, señala su archivo de respaldo al pedir el flujo. Mantén ambas ubicaciones sincronizadas al modificar un perfil.
+También puedes pedir un solo rol para un cambio puntual. Los perfiles se mantienen en [`.codex/agents/`](../.codex/agents/) y la habilidad en [`.agents/skills/simbio-entrega/`](../.agents/skills/simbio-entrega/SKILL.md), desde donde Codex los carga. Si la habilidad aún no aparece en la sesión, indica la ruta de su archivo al pedir el flujo.
 
 ## Evaluación de herramientas
 
@@ -56,7 +56,7 @@ Para el panel en vivo, QA debe distinguir lote ausente, lote activo sin lecturas
 
 | Herramienta | Cuándo usarla |
 |---|---|
-| `python3 agentes/simbio-entrega/scripts/contexto.py HU-001 RNF-003 S5` | Obtener extractos literales y sus líneas de origen. Admite HU, RNF y decisiones S. |
+| `python3 scripts/contexto.py HU-001 RNF-003 S5` | Obtener extractos literales y sus líneas de origen. Admite HU, RNF y decisiones S. |
 | El mismo comando con `--validar` | Comprobar que las referencias de un traspaso existen. La cobertura y los resultados los verifica QA. |
 | `rg -n`, `git status --short` y `git diff --stat` con rutas acotadas | Encontrar lo relevante, incluidos archivos nuevos, antes de abrir el código o el diff completo. |
 

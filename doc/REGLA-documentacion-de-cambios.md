@@ -3,7 +3,7 @@
 **Vigente desde:** 2026-11-14 · Aplica a **todas** las personas del equipo y a Claude.
 
 ## La regla
-**Ningún cambio en el proyecto SIMBIO se da por terminado hasta que esté documentado en `Doc/`.**
+**Ningún cambio en el proyecto SIMBIO se da por terminado hasta que esté documentado en `doc/`.**
 
 Se considera *cambio* cualquier modificación de:
 - hardware (componentes, pines, conexiones, alimentación, tanque),
@@ -15,12 +15,12 @@ Se considera *cambio* cualquier modificación de:
 - referencias o datos citados.
 
 ## Qué hacer con cada cambio
-1. **Si el tema ya tiene documento** en `Doc/decisiones/` → **actualizarlo**:
+1. **Si el tema ya tiene documento** en `doc/decisiones/` → **actualizarlo**:
    - modificar la fila de la decisión afectada (o agregar una nueva con el siguiente número: H14, S12…),
    - si una decisión se reemplaza, **no borrarla**: marcarla como `~~reemplazada~~ por Xn (fecha)` y agregar la nueva,
    - cambiar la fecha de *Última actualización*.
-2. **Si el tema no tiene documento** → **crear uno nuevo** `Doc/decisiones/NN-tema.md` con la plantilla de abajo y agregarlo al índice (`Doc/README.md`).
-3. **Siempre** → agregar una entrada al **inicio** de `Doc/BITACORA-cambios.md`.
+2. **Si el tema no tiene documento** → **crear uno nuevo** `doc/decisiones/NN-tema.md` con la plantilla de abajo y agregarlo al índice (`doc/README.md`).
+3. **Siempre** → agregar una entrada al **inicio** de `doc/BITACORA-cambios.md`.
 4. Si el cambio resuelve una pregunta → actualizar `07-pendientes-y-preguntas.md`.
 5. Si el cambio afecta un entregable de Office → anotarlo en la columna de pendientes de `01-alcance-y-entregables.md`.
 

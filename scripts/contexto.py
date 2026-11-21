@@ -3,7 +3,7 @@ import argparse
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[1]
 STORIES = Path("doc/contexto-app-historias-de-usuario.md")
 DECISIONS = Path("doc/decisiones/04-software-firmware-y-datos.md")
 STORY = re.compile(r"^\*\*(HU-\d{3})\b")

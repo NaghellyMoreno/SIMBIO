@@ -9,12 +9,12 @@ El **mismo firmware** sirve para Wokwi y para el ESP32 real: se cambia con una l
 Simulacion/
 ├── wokwi.toml            le dice a Wokwi qué binario cargar
 ├── diagram.json          el circuito (ESP32 + sensores + actuadores)
-├── simbio/               SKETCH de Arduino IDE (abrir simbio.ino)
-│   ├── simbio.ino        programa principal y comandos del monitor serie
-│   ├── config.h          MODO (simulación/real), pines y parámetros
-│   ├── secrets.h.example  plantilla para WiFi y Supabase
-│   └── sensores, control, actuadores, lote, registro, nube (.cpp) + simbio.h
-└── supabase/esquema.sql  tablas lotes, lecturas y eventos
+├── pruebas_por_tramo/    sketches de verificación del montaje
+└── simbio/               SKETCH de Arduino IDE (abrir simbio.ino)
+    ├── simbio.ino        programa principal y comandos del monitor serie
+    ├── config.h          MODO (simulación/real), pines y parámetros
+    ├── secrets.h.example  plantilla para WiFi y Supabase
+    └── sensores, control, actuadores, lote, registro, nube (.cpp) + simbio.h
 ```
 
 ---
@@ -88,7 +88,7 @@ En Wokwi los tiempos van acelerados (ver la tabla de la sección 6). Al hacer cl
 Sin Supabase todo funciona igual y los datos quedan en la SD.
 
 1. Crea un proyecto gratuito en https://supabase.com.
-2. **SQL Editor → New query** → pega `supabase/esquema.sql` → **Run**.
+2. **SQL Editor → New query** → pega el contenido de [supabase/esquema.sql](../supabase/esquema.sql) → **Run**.
 3. En *Project Settings → API* (o el botón *Connect*) copia la **Project URL** y la clave **anon / publishable**. Nunca uses la `service_role`.
 4. Pégalas en `simbio/secrets.h`:
    ```c

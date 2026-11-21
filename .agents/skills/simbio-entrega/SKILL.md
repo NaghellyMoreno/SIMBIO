@@ -12,10 +12,10 @@ Antes de cerrar la SPEC, llama a `simbio_herramientas` si una decisión tecnoló
 3. Pide a `simbio_qa_pruebas` ejecutar la matriz contra la revisión integrada. Envía cada fallo al rol propietario, vuelve a probar y entrega evidencia y pendientes.
 4. Documenta cambios en la decisión temática y la bitácora según `doc/REGLA-documentacion-de-cambios.md`.
 
-Indica a cada especialista cómo consultar sus IDs con la herramienta de abajo. En cada encargo incluye solo tramo, IDs, rutas y secciones, revisión, archivos asignados y salida esperada. Cada respuesta devuelve referencias, decisiones, evidencia y bloqueos nuevos. Si los roles del proyecto no están cargados, usa el TOML del rol correspondiente en `agentes/roles/` como instrucción para el especialista. Si la sesión carece de delegación, declara qué etapas se ejecutaron en un solo contexto.
+Indica a cada especialista cómo consultar sus IDs con la herramienta de abajo. En cada encargo incluye solo tramo, IDs, rutas y secciones, revisión, archivos asignados y salida esperada. Cada respuesta devuelve referencias, decisiones, evidencia y bloqueos nuevos. Si los roles del proyecto no están cargados, usa el TOML del rol correspondiente en `.codex/agents/` como instrucción para el especialista. Si la sesión carece de delegación, declara qué etapas se ejecutaron en un solo contexto.
 
 ## Herramientas para usar menos contexto
 
-- Ejecuta `python3 agentes/simbio-entrega/scripts/contexto.py HU-001 RNF-003 S5` con los IDs asignados. Obtendrás los criterios y la referencia de origen. Abre secciones adicionales solo si el contrato o la revisión las requieren.
+- Ejecuta `python3 scripts/contexto.py HU-001 RNF-003 S5` con los IDs asignados. Obtendrás los criterios y la referencia de origen. Abre secciones adicionales solo si el contrato o la revisión las requieren.
 - Usa `--validar` con los IDs del traspaso para verificar referencias sin devolver su texto. Para localizar código o símbolos usa `rg -n` en los archivos asignados. Para revisar cambios, empieza con `git diff --stat -- <rutas>` y después abre el diff de esas rutas. Consulta `git status --short -- <rutas>` para incluir archivos nuevos.
 - Pasa al siguiente agente solo IDs, rutas y revisión, decisión o resultado, comandos con salida resumida y bloqueos nuevos. Conserva los informes completos en sus archivos y referencia sus secciones.

@@ -2,7 +2,7 @@
 
 **Proyecto:** SIMBIO — Sistema IoT de control y trazabilidad por lote para bioinsumos.\
 **Aplicación:** panel web, interfaz móvil y materiales de identidad visual.\
-**Referencia:** colores utilizados en el prototipo `simbio_mockups_interactivos.html` y el logo `simbio_logo_vector.svg`.\
+**Referencia:** colores utilizados en el prototipo [prototipo interactivo](../prototipos/simbio_mockups_interactivos.html) y el logo `simbio_logo_vector.svg`.\
 **Fecha:** 2026-11-21.
 
 ## 1. Paleta principal de la interfaz

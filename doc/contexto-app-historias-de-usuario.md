@@ -1,7 +1,7 @@
 # SIMBIO – Contexto e historias de usuario de la web y la app
 
 **Estado:** propuesta para revisión del equipo · **Fecha:** 2026-11-21
-**Fuentes:** `decisiones/01`, `02`, `04`, `07`, `08`, `09`; `SIMBIO – Entradas y salidas del prototipo.md`; `Simulacion/supabase/esquema.sql`; `Simulacion/README.md`.
+**Fuentes:** `decisiones/01`, `02`, `04`, `07`, `08`, `09`; `SIMBIO – Entradas y salidas del prototipo.md`; `supabase/esquema.sql`; `Simulacion/README.md`.
 
 > Este archivo reúne lo que necesita saber quien construya la web y la app de SIMBIO. Las decisiones vigentes del proyecto siguen en `decisiones/`: si este archivo y una decisión no coinciden, manda la decisión.
 
@@ -93,7 +93,7 @@ Sin red, los registros esperan en la SD y se suben al volver la conexión, sin d
 
 ## 3. Datos disponibles para la web y la app
 
-Base de datos: **Supabase** (PostgreSQL + API REST + tiempo real). Esquema en `Simulacion/supabase/esquema.sql`.
+Base de datos: **Supabase** (PostgreSQL + API REST + tiempo real). Esquema en `supabase/esquema.sql`.
 
 | Tabla / vista | Contenido | Uso en la interfaz |
 |---|---|---|

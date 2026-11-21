@@ -2,6 +2,14 @@
 
 Entradas de la más reciente a la más antigua. Formato y obligatoriedad: ver [REGLA-documentacion-de-cambios.md](REGLA-documentacion-de-cambios.md).
 
+## 2026-11-21 · Organización del repositorio
+- **Quién:** Codex
+- **Qué cambió:** se separaron el esquema de Supabase, el diseño de interfaz y el script de contexto. Se consolidaron perfiles y habilidad en las rutas que carga Codex.
+- **Por qué:** dar a cada componente una ubicación clara y evitar cambios divergentes en copias de configuración.
+- **Archivos afectados:** `README.md`, `Simulacion/`, `supabase/`, `diseno/`, `scripts/`, las rutas de configuración de Codex y sus referencias.
+- **Documentos actualizados:** `decisiones/04-software-firmware-y-datos.md` (S19).
+- **Pendiente derivado:** ninguno.
+
 ## 2026-11-21 · Archivos locales del firmware
 - **Quién:** Codex
 - **Qué cambió:** Git excluye las credenciales locales y las exportaciones de Arduino IDE. Se agregó una plantilla y se documentó la configuración inicial.

@@ -1,7 +1,7 @@
 # 04 · Software: firmware, simulación, base de datos y frontend
 
 **Estado:** vigente · **Última actualización:** 2026-11-21
-**Código:** `Simulacion/` (ver `Simulacion/README.md`)
+**Componentes:** [firmware y simulación](../../Simulacion/README.md), [esquema Supabase](../../supabase/esquema.sql) y [diseño de interfaz](../../diseno/).
 
 ## Decisiones
 | # | Decisión | Fecha | Motivo / alternativa descartada |
@@ -10,7 +10,7 @@
 | S2 | **Un solo firmware** para simulación y prototipo real: `#define SIMBIO_SIM 1/0` en `simbio/config.h` (macro `SIM_O_REAL`) | 2026-11-13 | Evita mantener dos versiones |
 | S3 | En Wokwi: DHT22 en lugar de DHT11, potenciómetro como sonda de pH, MQ-2 genérico como MQ-135, LEDs en lugar de cargas de 110 V, tiempos acelerados; el tanque se maneja con los deslizadores (sin modelo térmico) | 2026-11-13 | Limitaciones de Wokwi |
 | S4 | Compatible con núcleo ESP32 **2.x y 3.x** | 2026-11-13 | — |
-| S5 | Base de datos: **Supabase** (PostgreSQL + API REST). Tablas `lotes`, `lecturas`, `eventos`; vista `ultima_lectura` para web y app. Esquema en `Simulacion/supabase/esquema.sql`. Solo clave anon/publishable, nunca `service_role` | 2026-11-13 | Plan gratuito. Firebase quedó como alternativa descartada |
+| S5 | Base de datos: **Supabase** (PostgreSQL + API REST). Tablas `lotes`, `lecturas`, `eventos`; vista `ultima_lectura` para web y app. Esquema en `supabase/esquema.sql`. Solo clave anon/publishable, nunca `service_role` | 2026-11-13 | Plan gratuito. Firebase quedó como alternativa descartada |
 | S6 | Envío a la nube en una tarea aparte (núcleo 0); **cola offline** en `/cola.txt` de la SD (o RAM), sin duplicados (`unique (lote_id, t_lote_s)`) | 2026-11-13 | El control nunca se detiene sin red |
 | S7 | Trazabilidad: lote identificado por tarjeta RFID; ID `MM-AAAAMMDD-HHMMSS`; cada registro guarda `t_lote_s` y `ts_estimada` | 2026-11-13 | Consecuencia de H9 (sin RTC) |
 | S8 | Estado del lote y última hora en la flash: el lote **se reanuda** tras un reinicio | 2026-11-13 | Robustez |
@@ -22,8 +22,9 @@
 | S14 | Desarrollo por tramos con un contrato verificable por tramo. Ver [Agentes para construir SIMBIO](../agentes-simbio.md). | 2026-11-21 | Alinear planeación, implementación y QA con el material del curso y evitar duplicar contexto |
 | S15 | Agente de evaluación de herramientas para las decisiones tecnológicas abiertas. Entrega la comparación y sus fuentes a planeación. | 2026-11-21 | Evaluar compatibilidad, costo y esfuerzo antes de adoptar herramientas |
 | S16 | Consultas locales por IDs y traspasos con referencias entre agentes. Ver [herramientas de contexto](../agentes-simbio.md#herramientas-para-reducir-contexto). | 2026-11-21 | Reducir el volumen de requisitos y resultados repetidos entre etapas |
-| S17 | El directorio [public/](../../public/) contiene el prototipo visual de web y móvil, sus vistas previas, la paleta y los archivos de marca. | 2026-11-21 | Compartir una referencia visual de la web y la app. |
+| S17 | ~~El prototipo visual y los recursos de marca se organizan en `public/`.~~ Reemplazada por S19 (2026-11-21). | 2026-11-21 | Compartir una referencia visual de la web y la app. |
 | S18 | Las credenciales se configuran localmente en `Simulacion/simbio/secrets.h` a partir de la plantilla versionada. Las exportaciones de Arduino IDE se generan localmente para Wokwi. | 2026-11-21 | Mantener credenciales fuera de Git y evitar versionar archivos de compilación |
+| S19 | Separar [Supabase](../../supabase/), [diseño](../../diseno/) y herramientas de desarrollo de [firmware y simulación](../../Simulacion/). Mantener una sola copia de cada perfil y habilidad en la ruta que carga Codex. | 2026-11-21 | Compartir el esquema entre firmware y clientes y ubicar futuros cambios por componente |
 
 ## Parámetros de control (prototipo real; ajustables en `config.h`)
 | Parámetro | Real | Wokwi |
