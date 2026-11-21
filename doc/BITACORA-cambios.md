@@ -2,6 +2,14 @@
 
 Entradas de la más reciente a la más antigua. Formato y obligatoriedad: ver [REGLA-documentacion-de-cambios.md](REGLA-documentacion-de-cambios.md).
 
+## 2026-11-21 · Archivos locales del firmware
+- **Quién:** Codex
+- **Qué cambió:** Git excluye las credenciales locales y las exportaciones de Arduino IDE. Se agregó una plantilla y se documentó la configuración inicial.
+- **Por qué:** proteger las credenciales y generar los binarios de Wokwi desde el código fuente.
+- **Archivos afectados:** `.gitignore`, `Simulacion/README.md`, `Simulacion/simbio/secrets.h.example` y el seguimiento de `Simulacion/simbio/secrets.h` y `Simulacion/simbio/build/`.
+- **Documentos actualizados:** `decisiones/04-software-firmware-y-datos.md` (S18).
+- **Pendiente derivado:** rotar la contraseña Wi-Fi si sigue vigente, ya que figura en el historial de Git.
+
 ## 2026-11-21 · Prototipos visuales de la web y la app
 - **Quién:** Codex
 - **Qué cambió:** Se incorporaron el prototipo interactivo, las vistas de escritorio y móvil y los archivos de identidad visual.

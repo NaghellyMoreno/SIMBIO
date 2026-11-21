@@ -1,1 +1,17 @@
+# Metadatos y temporales locales
 .DS_Store
+~$*
+
+# Credenciales y configuración local
+.env
+.env.*
+!.env.example
+/Simulacion/simbio/secrets.h
+
+# Exportaciones del firmware de Arduino IDE
+/Simulacion/*/build/
+/Simulacion/pruebas_por_tramo/*/build/
+
+# Cachés de Python
+__pycache__/
+*.py[cod]

@@ -23,6 +23,7 @@
 | S15 | Agente de evaluación de herramientas para las decisiones tecnológicas abiertas. Entrega la comparación y sus fuentes a planeación. | 2026-11-21 | Evaluar compatibilidad, costo y esfuerzo antes de adoptar herramientas |
 | S16 | Consultas locales por IDs y traspasos con referencias entre agentes. Ver [herramientas de contexto](../agentes-simbio.md#herramientas-para-reducir-contexto). | 2026-11-21 | Reducir el volumen de requisitos y resultados repetidos entre etapas |
 | S17 | El directorio [public/](../../public/) contiene el prototipo visual de web y móvil, sus vistas previas, la paleta y los archivos de marca. | 2026-11-21 | Compartir una referencia visual de la web y la app. |
+| S18 | Las credenciales se configuran localmente en `Simulacion/simbio/secrets.h` a partir de la plantilla versionada. Las exportaciones de Arduino IDE se generan localmente para Wokwi. | 2026-11-21 | Mantener credenciales fuera de Git y evitar versionar archivos de compilación |
 
 ## Parámetros de control (prototipo real; ajustables en `config.h`)
 | Parámetro | Real | Wokwi |

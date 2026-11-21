@@ -12,7 +12,7 @@ Simulacion/
 ├── simbio/               SKETCH de Arduino IDE (abrir simbio.ino)
 │   ├── simbio.ino        programa principal y comandos del monitor serie
 │   ├── config.h          MODO (simulación/real), pines y parámetros
-│   ├── secrets.h         WiFi y claves de Supabase
+│   ├── secrets.h.example  plantilla para WiFi y Supabase
 │   └── sensores, control, actuadores, lote, registro, nube (.cpp) + simbio.h
 └── supabase/esquema.sql  tablas lotes, lecturas y eventos
 ```
@@ -41,6 +41,14 @@ Simulacion/
 6. **Licencia de Wokwi (gratis):** `F1` → **Wokwi: Request a New License** → inicia sesión o crea una cuenta en wokwi.com → confirma en el navegador y en VS Code. Si vence, repite este paso. Con la licencia gratuita, Wokwi necesita internet.
 
 ## 2. Ejecutar la simulación
+
+Desde la raíz del repositorio, crea el archivo local de configuración antes de compilar por primera vez:
+
+```sh
+cp Simulacion/simbio/secrets.h.example Simulacion/simbio/secrets.h
+```
+
+La plantilla ya configura la red virtual de Wokwi. Git ignora `secrets.h` y las exportaciones de Arduino IDE.
 
 1. En `simbio/config.h` verifica que esté `#define SIMBIO_SIM 1`.
 2. En **Arduino IDE**: *File → Open…* → `Simulacion/simbio/simbio.ino`.
