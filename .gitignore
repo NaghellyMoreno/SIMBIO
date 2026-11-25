@@ -1,6 +1,7 @@
 # Metadatos y temporales locales
 .DS_Store
 ~$*
+/.agents/
 
 # Credenciales y configuración local
 .env
