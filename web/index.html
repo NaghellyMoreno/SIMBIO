@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f4b40">
+  <title>Panel en vivo · SIMBIO</title>
+  <link rel="icon" href="../diseno/marca/simbio_icono_app.png">
+  <link rel="stylesheet" href="panel.css">
+  <script type="module" src="panel.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#panel">Ir al panel</a>
+  <aside class="sidebar">
+    <a class="brand" href="#panel">
+      <img src="../diseno/marca/simbio_icono_app.png" alt="" width="42" height="42">
+      <span><strong>SIMBIO</strong><small>Bioinsumos · IoT</small></span>
+    </a>
+    <nav aria-label="Secciones del panel">
+      <a class="current" href="#panel"><span data-icon="home"></span>Panel en vivo</a>
+      <div id="lectura-nav" hidden>
+        <a href="#alarmas"><span data-icon="alert"></span>Alarmas</a>
+        <a href="#variables"><span data-icon="gauge"></span>Variables</a>
+        <a href="#actuadores"><span data-icon="wind"></span>Actuadores</a>
+      </div>
+    </nav>
+    <div class="sidebar-foot"><strong>Biofábrica · Caldas</strong><span>Monitoreo de lotes</span></div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <span class="breadcrumb">Operación <span aria-hidden="true">/</span> <strong>Monitoreo</strong></span>
+      <span class="source-label"><span class="dot" aria-hidden="true"></span> Datos de prueba</span>
+    </header>
+
+    <main id="panel" tabindex="-1">
+      <div class="page-head">
+        <div>
+          <h1>Panel en vivo</h1>
+          <p>Monitoreo de la activación líquida de microorganismos de montaña.</p>
+        </div>
+        <details class="demo">
+          <summary>Simulación local</summary>
+          <div class="demo-body">
+            <label for="escenario">Escenario de prueba</label>
+            <select id="escenario"></select>
+            <p id="demo-connection"></p>
+            <div class="demo-actions">
+              <button type="button" data-accion="publicar-lectura">Publicar lectura</button>
+              <button type="button" data-accion="reenviar-lectura">Reenviar lectura anterior</button>
+              <button type="button" data-accion="iniciar-lote">Iniciar lote de prueba</button>
+              <button type="button" data-accion="cerrar-lote">Cerrar lote de prueba</button>
+              <button type="button" data-accion="desconectar">Desconectar fuente</button>
+              <button type="button" data-accion="reconectar">Reconectar fuente</button>
+              <button type="button" data-accion="simular-error">Simular error</button>
+              <button type="button" data-accion="resolver-error">Resolver error</button>
+              <button type="button" data-accion="avanzar-reloj" hidden>Avanzar 1 s</button>
+            </div>
+            <p id="demo-result" role="status"></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="notice warning" id="connection-notice">
+        <span data-icon="info"></span>
+        <p id="connection-status" role="status">Cargando datos del panel…</p>
+        <button type="button" class="retry" id="reintentar" hidden>Reintentar</button>
+      </div>
+      <div class="notice warning" id="freshness-notice" hidden>
+        <span data-icon="alert"></span>
+        <p id="freshness-status" role="status"></p>
+      </div>
+      <div id="snapshot"></div>
+    </main>
+  </div>
+</body>
+</html>
