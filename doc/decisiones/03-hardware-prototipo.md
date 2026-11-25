@@ -1,6 +1,6 @@
 # 03 · Hardware del prototipo
 
-**Estado:** vigente (fases iniciales; se revisa si se consigue patrocinio) · **Última actualización:** 2026-11-18
+**Estado:** vigente (fases iniciales; se revisa si se consigue patrocinio) · **Última actualización:** 2026-11-20
 
 ## Configuración resultante
 **Entradas (6):** pH (PH-4502C + E201), temperatura del líquido (DS18B20), nivel (HC-SR04), gases (MQ-135), lote (RFID RC522), temperatura y humedad ambiente (DHT11).
@@ -20,8 +20,8 @@ Explicación detallada de cada entrada y salida (pines, señales, reglas de cont
 | H4 | Kit de pH: **PH-4502C + E201-BNC + buffers pH 4 y 7** ($110.285, Mercado Libre) | 2026-11-11 | Trae los buffers; no hay que pedirlos prestados |
 | H5 | Gases: comprar **MQ-135** como indicador cualitativo | 2026-11-11 | El MQ-5 prestado detecta GLP y gas natural, no gases de fermentación (solo sirve para probar cableado) |
 | H6 | Calentador: **sumergible de acuario 25 W**, vidrio, 20 cm, termostato 20–32 °C ($31.999). Perilla 2 °C sobre el setpoint del ESP32; 1–2 cm de las paredes; lejos de las sondas; nunca fuera del agua | 2026-11-11 | Se descartó la resistencia de porcelana con alambre expuesto (electrifica el caldo) |
-| H7 | **Alimentación:** adaptador Techman AD-2515 en **7,5 V** (o 9 V) → 1N4007 → 100 µF + 0,33 µF → **L7805** con disipador → 0,1 µF + 470 µF → riel de 5 V. Medir la salida real antes de conectar | 2026-11-11 | Se descartaron la fuente de 12 V y el LM2596 (a 12 V el L7805 disiparía ~4 W) |
-| H8 | **Sin ADS1115.** pH al GPIO 36 y MQ-135 al GPIO 39 (ADC1). Divisor 1 kΩ / (1 kΩ + 820 Ω), `analogReadMilliVolts()`, promedio de 64–100 lecturas, 0,1 µF por entrada, calibración de 2 puntos | 2026-11-12 | Ahorro; precisión ±0,2 pH (±0,1 con ADS1115). Se agrega con patrocinio |
+| H7 | ~~**Alimentación:** adaptador Techman AD-2515 en **7,5 V** (o 9 V) → 1N4007 → 100 µF + 0,33 µF → **L7805** con disipador → 0,1 µF + 470 µF → riel de 5 V. Medir la salida real antes de conectar~~ **Reemplazada por H19 (2026-11-20)** | 2026-11-11 | Se descartaron la fuente de 12 V y el LM2596 (a 12 V el L7805 disiparía ~4 W) |
+| H8 | **Sin ADS1115.** pH al GPIO 36 y MQ-135 al GPIO 39 (ADC1). Divisor ~~1 kΩ / (1 kΩ + 820 Ω)~~ (reemplazado por H20), `analogReadMilliVolts()`, promedio de 64–100 lecturas, 0,1 µF por entrada, calibración de 2 puntos | 2026-11-12 | Ahorro; precisión ±0,2 pH (±0,1 con ADS1115). Se agrega con patrocinio |
 | H9 | **Sin RTC DS3231.** Hora por NTP + última hora en flash (`Preferences`) + tiempo transcurrido del lote; registros "hora estimada" tras corte sin red | 2026-11-12 | Ahorro; se agrega con patrocinio |
 | H10 | **Módulo SD por SPI** (tamaño completo, con regulador 3,3 V) con la microSD que ya tienen + adaptador; CSV por lote; iniciar a 4 MHz; FAT32 | 2026-11-12 | Registro sin conexión |
 | H11 | **Lado de 110 V** (relés, red, bomba, calentador) dentro de una **caja de paso 10 × 10** con bornera de tornillo 10 A / 250 V y pasacables; nunca en la protoboard. Se conserva el termostato del calentador | 2026-11-12 | Seguridad. Las "borneras" del kit CCTV son plugs DC y no sirven |
@@ -32,6 +32,12 @@ Explicación detallada de cada entrada y salida (pines, señales, reglas de cont
 | H16 | **Bomba de aire por encima del borde del garrafón** o con válvula antirretorno | 2026-11-18 | Evitar que el agua se devuelva a la bomba al apagarse |
 | H17 | **Riel de 5 V ≥ 4,85 V con carga** (MQ-135 en el tramo 1; servo moviéndose en el tramo 9). Si no se cumple a 7,5 V, el adaptador pasa a 9 V | 2026-11-18 | A 7,5 V, tras el 1N4007 quedan ~6,7 V y el L7805 necesita ~7 V para regular |
 | H18 | **Aislar el garrafón** (icopor o aislante reflectivo, con ventana para ver el nivel) si el escalón se estabiliza por debajo de 30 °C. La prueba escalón se hace de 0 a 100 % de calentador desde la temperatura ambiente | 2026-11-18 | Estimación: pérdidas de ~2,5 W/°C sin aislar; con 25 W el agua quedaría ~10 °C sobre el ambiente. El termostato del calentador corta a 32 °C, así que la consigna de 37 °C de M11 no es alcanzable |
+
+| H19 | **Alimentación con módulo buck LM2596** (ya armado, con disipador y LED) en lugar del L7805 discreto: adaptador Techman (7,5 o 9 V) → entrada `IN+`/`IN-` → salida **ajustada a 5,00 V** con el potenciómetro multivuelta, midiendo sin carga y antes de conectar el riel → riel de 5 V y GND común. Se conserva el criterio de H17 (≥ 4,85 V con carga). Polaridad del adaptador verificada antes de enchufar (el módulo no trae protección) | 2026-11-20 | Se tiene el módulo a mano; el LM2596 se descartó el 11 nov por entrada de 12 V, pero con 7,5–9 V no hay ese problema y disipa mucho menos que el L7805. El potenciómetro tiene embrague: no cambia al llegar al tope y hay que girar ~20 vueltas |
+
+| H20 | **Divisores analógicos (pH y MQ-135) con 680 Ω arriba y 680 Ω + 330 Ω en serie abajo** (1.010 Ω), en lugar de 1 kΩ / (1 kΩ + 820 Ω) de H8. Factor **0,5976** (`DIVISOR_ANALOG = 1010/1690` en `config.h` y en los sketches T07a y T07b); 5 V del módulo llegan como ~2,99 V. El divisor del Echo del HC-SR04 se mantiene en 680 Ω / 1 kΩ. Se mide el nodo con el multímetro antes de conectarlo (debe ser < 3,3 V) | 2026-11-20 | Solo hay una 1 kΩ (ya usada en el Echo) y una 820 Ω; sobran 680 Ω (9) y 330 Ω (4). Un 680/1.360 Ω daría 3,33 V, por encima de 3,3 V, y por eso no se usa |
+
+| H21 | **Divisor del pH distinto al del MQ-135:** 820 Ω + 330 Ω en serie arriba (1.150 Ω) y 820 Ω abajo, factor **0,4162** (`820/1970`), con capacitor de 0,33 µF; con `Po` en 2,5 V el pin ve ~1,04 V. H20 queda vigente solo para el MQ-135. En `T07b_ph.ino` el `DIVISOR` es 820/1970. En el firmware principal el `DIVISOR_ANALOG` único se separó el 2026-11-25 en `DIVISOR_PH` (0,4162) y `DIVISOR_GAS` (0,5976) en `config.h` y `sensores.cpp` | 2026-11-25 | Se armó con las resistencias disponibles; con el factor viejo la pendiente salía 93 mV/pH y se rechazaba. Con el factor real: 132,3 mV/pH |
 
 ## Pines del ESP32 (plan del 12 nov 2026, sin I2C)
 | Función | GPIO |

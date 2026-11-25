@@ -61,8 +61,11 @@
 #define SERVO_CERRADO_GRAD 0                  // pinza cerrando la manguera
 #define SERVO_ABIERTO_GRAD 90
 
-// Divisor analógico: 1 k arriba / (1 k + 820) abajo -> Vpin = Vmodulo * 0,6454
-#define DIVISOR_ANALOG     (1820.0f / 2820.0f)
+// Divisores analógicos (Vpin = Vmodulo * factor), uno por señal
+// pH: (820 + 330) arriba / 820 abajo -> 0,4162
+// MQ-135: 680 arriba / (680 + 330) abajo -> 0,5976
+#define DIVISOR_PH         (820.0f / 1970.0f)
+#define DIVISOR_GAS        (1010.0f / 1690.0f)
 #define ADC_PROMEDIO       64
 
 // ---------------------------------------------------------------------

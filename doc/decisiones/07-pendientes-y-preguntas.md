@@ -1,6 +1,6 @@
 # 07 · Pendientes y preguntas abiertas
 
-**Última actualización:** 2026-11-18
+**Última actualización:** 2026-11-20
 
 Cuando una pregunta se resuelva, se registra la decisión en el documento del tema, se tacha aquí y se anota en la bitácora.
 
@@ -22,6 +22,14 @@ Cuando una pregunta se resuelva, se registra la decisión en el documento del te
 8. ~~Autores~~ Confirmados (09, M14).
 10. EAiFi 13.0: confirmar si se aceptan cuatro inscripciones del mismo proyecto; apellidos de Yonier (textos en https://claude.ai/artifact/Pa3dxmysofsYHLgepFAxUp).
 9. Préstamo del pH-metro y el termómetro de laboratorio del 19 al 24 nov.
+
+## Montaje por tramos (2026-11-20, ver 03 H19)
+- Tramo 1 con módulo LM2596: medir el riel con el MQ-135 conectado (≥ 4,85 V) y de nuevo con el servo moviéndose (tramo 9); anotar los voltajes en la hoja de registro.
+- Tramo 6: 6a (SD sola) hecha el 2026-11-25: SDHC de 15.193 MB, 11 líneas leídas, `PRUEBA SD: OK` (falta abrir `prueba_t06.csv` en el computador). Pendiente 6c (SD + RC522 juntos, 10 min). 6b hecha: UID `ADB4AB00`, `54E91505`, `F64CFE93` (falta confirmar versión del chip 0x91/0x92 y marcar cada tarjeta como Lote 1, 2 o 3). Conseguir la tarjeta antes del tramo 10 (registro en SD).
+- Tramo 7b (pH) hecho el 2026-11-25: pendiente 132,3 mV/pH (ACEPTADA); vuelta a pH 7 entre 6,94 y 7,11, con oscilación ± 0,08 pH (> ± 0,05 de la guía). Divisor del pH propio (03 H21). Divisores del firmware separados (`DIVISOR_PH` y `DIVISOR_GAS`). Falta: compilar el firmware completo, probar con el DS18B20 en el vaso y repetir la calibración en el tramo 10.
+- Tramo 7a (MQ-135) aprobado el 2026-11-20: +700 % con alcohol y regreso a −3 %. Falta actualizar el `DIVISOR` del sketch en el IDE y anotar la línea base en la hoja de registro.
+- Tramo 7: armar los divisores con 680 Ω + (680 Ω + 330 Ω) (ver 03 H20); medir las resistencias y el nodo (< 3,3 V) antes de conectar al ESP32; compilar T07a/T07b con el nuevo factor.
+- Tramo 4: confirmar que `T04_temperaturas.ino` completo (DS18B20 + DHT11) imprime `Sensores DS18B20 encontrados: 1`; si falla con el DHT11, revisar versiones de DHTesp y de la placa esp32.
 
 ## Formulación VIP (IPI) – pendientes del 2026-11-17 (noche)
 - ~~Investigador responsable (asterisco): Diana propuesta~~ → resuelto 2026-11-18: Óscar es el investigador principal (ver 08, E6). Sigue por confirmar si Diana es de planta u ocasional.

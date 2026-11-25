@@ -2,6 +2,78 @@
 
 Entradas de la más reciente a la más antigua. Formato y obligatoriedad: ver [REGLA-documentacion-de-cambios.md](REGLA-documentacion-de-cambios.md).
 
+## 2026-11-25 · Firmware: divisores separados para pH y MQ-135
+- **Quién:** Claude (a pedido del equipo)
+- **Qué cambió:** `DIVISOR_ANALOG` se reemplazó por `DIVISOR_PH = 820/1970` (0,4162) y `DIVISOR_GAS = 1010/1690` (0,5976) en `Simulacion/simbio/config.h`; `sensores.cpp` usa `DIVISOR_PH` para el pH y `DIVISOR_GAS` para el MQ-135. Los comentarios de T07a y T07b apuntan a las nuevas constantes. Sin cambios de lógica.
+- **Por qué:** los dos divisores armados son distintos (H20 para el MQ-135, H21 para el pH); con una sola constante el firmware habría calculado mal el voltaje del pH.
+- **Archivos afectados:** `Simulacion/simbio/config.h`, `Simulacion/simbio/sensores.cpp`, `Simulacion/pruebas_por_tramo/T07a_mq135/T07a_mq135.ino`, `Simulacion/pruebas_por_tramo/T07b_ph/T07b_ph.ino`
+- **Documentos actualizados:** `decisiones/03-hardware-prototipo.md` (H21), `decisiones/07-pendientes-y-preguntas.md`
+- **Pendiente derivado:** compilar el firmware completo en el Arduino IDE (no se ha hecho); repetir la calibración del pH en el tramo 10 con el modo de calibración.
+
+## 2026-11-25 · Tramo 7b: calibración del pH aceptada y divisor propio del pH
+- **Quién:** Claude (a pedido del equipo)
+- **Qué cambió:** con agua destilada se hizo la prueba de dos puntos con `T07b_ph`: pH 7 = 2.866 mV, pH 4 = 3.263 mV, pendiente **132,3 mV/pH** (`ACEPTADA`, rango 100–250). Al volver a pH 7 leyó entre 6,94 y 7,11 (promedio ~7,03): dentro de 7,00 ± 0,10, pero con una oscilación de ± 0,08 pH, mayor que el ± 0,05 de la guía. El divisor del pH armado es (820 Ω + 330 Ω) arriba y 820 Ω abajo, factor 0,4162, con capacitor de 0,33 µF (decisión H21); con el factor 0,5976 la pendiente salía 93 mV/pH y se rechazaba. En el sketch del repo `T07b_ph.ino` se actualizaron el `DIVISOR` (820/1970), el promedio con `delay(2)` entre muestras y el umbral de `ESTABLE` (3 → 8 mV). No se detectó el DS18B20 (`T=nan`): el sketch supuso 25 °C.
+- **Por qué:** ajustar el sketch a lo montado y probado, y registrar el resultado de 7b.
+- **Archivos afectados:** `Simulacion/pruebas_por_tramo/T07b_ph/T07b_ph.ino`, `Doc/guia-montaje-por-tramos.md` (hoja de registro)
+- **Documentos actualizados:** `decisiones/03-hardware-prototipo.md` (H21), `decisiones/07-pendientes-y-preguntas.md`, hoja de registro
+- **Pendiente derivado:** separar en `config.h`/`sensores.cpp` una constante del divisor del pH (el firmware usa un solo `DIVISOR_ANALOG`); repetir la calibración con el firmware principal (DIP, tramo 10); probar con el DS18B20 en el mismo vaso; si la oscilación de ± 0,08 pH molesta, promediar más o usar un divisor con factor mayor; el sketch no se ha compilado con los cambios del repo.
+
+## 2026-11-25 · Tramo 6a: módulo SD solo funciona
+- **Quién:** Claude (a pedido del equipo)
+- **Qué cambió:** con una microSD SDHC de 15.193 MB, `T06a_sd` imprime `Líneas leídas: 11 (esperadas 11)` y `PRUEBA SD: OK`. Queda pendiente abrir `prueba_t06.csv` en el computador y confirmar las 11 líneas, y la prueba 6c (SD y RC522 juntos, 10 minutos sin fallos del RC522). Sin cambios de diseño.
+- **Por qué:** prueba 6a de la guía de montaje; ya se consiguió la microSD.
+- **Archivos afectados:** `Doc/guia-montaje-por-tramos.md` (fila del tramo 6 de la hoja de registro)
+- **Documentos actualizados:** `decisiones/07-pendientes-y-preguntas.md`, hoja de registro en `guia-montaje-por-tramos.md`
+- **Pendiente derivado:** 6c; si el RC522 falla con la SD conectada, mover la SD al segundo bus SPI (HSPI) en `registro.cpp`; confirmar la versión del chip RC522.
+
+## 2026-11-20 · Tramo 7a aprobado: MQ-135 con divisor 680 Ω / (680 Ω + 330 Ω)
+- **Quién:** Claude (a pedido del equipo)
+- **Qué cambió:** prueba 7a del MQ-135 superada. Línea base en aire limpio: 226 mV en el módulo según el sketch cargado (que aún tenía el factor antiguo 0,6454; con el factor real 0,5976 serían ~244 mV; el porcentaje de cambio no depende del factor). Con algodón con alcohol a ~5 cm subió a +700 % (pin ~1.167 mV, lejos de saturar) y al retirarlo volvió a −3 % respecto a la base. El sketch que usa el equipo en el Arduino IDE debe actualizarse a `DIVISOR = 1010.0 / 1690.0`.
+- **Por qué:** prueba del tramo 7a de la guía de montaje.
+- **Archivos afectados:** `Doc/guia-montaje-por-tramos.md` (fila del tramo 7 de la hoja de registro)
+- **Documentos actualizados:** `decisiones/07-pendientes-y-preguntas.md`, hoja de registro en `guia-montaje-por-tramos.md`
+- **Pendiente derivado:** anotar en la hoja de registro el índice 0–100 y una foto; actualizar el `DIVISOR` en el sketch del IDE; 7b (pH) sigue aplazada.
+
+## 2026-11-20 · Tramo 7b: se aplaza la prueba del pH por falta de agua destilada
+- **Quién:** Claude (a pedido del equipo)
+- **Qué cambió:** no hay agua destilada, así que se aplaza la prueba de dos puntos con buffers (`T07b_ph`), que exige enjuagar la sonda entre buffers. Se sigue con el MQ-135 (7a) y con lo que no necesita agua: ajuste del cero del módulo y medición del nodo. Sin cambios de diseño. Los pines de las señales analógicas son `VP` (GPIO 36, pH) y `VN` (GPIO 39, MQ-135) en la placa.
+- **Por qué:** falta agua destilada.
+- **Archivos afectados:** ninguno de código
+- **Documentos actualizados:** `decisiones/07-pendientes-y-preguntas.md`
+- **Pendiente derivado:** conseguir agua destilada antes de calibrar el pH (7b y calibración del tramo 10); el tramo 7 no se aprueba hasta completar 7b.
+
+## 2026-11-20 · Divisores del pH y del MQ-135 con 680 Ω y 330 Ω (tramo 7)
+- **Quién:** Claude (a pedido del equipo)
+- **Qué cambió:** el inventario no tiene 1 kΩ ni 820 Ω suficientes (1 kΩ ×1, ya usada en el Echo; 820 Ω ×1; 680 Ω ×9; 330 Ω ×4; 300 Ω ×8). Los divisores del pH y del MQ-135 pasan a 680 Ω arriba y 680 Ω + 330 Ω en serie abajo: factor 0,5976 (antes 0,6454). `DIVISOR_ANALOG` en `Simulacion/simbio/config.h` y `DIVISOR` en los sketches T07a y T07b cambian a 1010/1690; se actualizó el texto de conexiones de ambos. El Echo del HC-SR04 sigue en 680 Ω / 1 kΩ.
+- **Por qué:** faltan las resistencias de la guía; con 680/1.360 Ω el nodo daría 3,33 V, por encima del límite del pin.
+- **Archivos afectados:** `Simulacion/simbio/config.h`, `Simulacion/pruebas_por_tramo/T07a_mq135/T07a_mq135.ino`, `Simulacion/pruebas_por_tramo/T07b_ph/T07b_ph.ino`, `Doc/guia-montaje-por-tramos.md`
+- **Documentos actualizados:** `decisiones/03-hardware-prototipo.md` (H20; H8 reemplazada en el divisor), `decisiones/07-pendientes-y-preguntas.md`
+- **Pendiente derivado:** medir las resistencias reales con el multímetro y el nodo con el módulo encendido (< 3,3 V; esperado ~2,99 V); los sketches no se han compilado con el cambio. `sensores.cpp` usa la constante y no requiere edición.
+
+## 2026-11-20 · Tramo 6b: RC522 solo, UID de las tres tarjetas
+- **Quién:** Claude (a pedido del equipo)
+- **Qué cambió:** el RC522 solo (sin SD) lee las tres tarjetas MIFARE 1KB. UID anotados: `ADB4AB00`, `54E91505` y `F64CFE93`; el orden de asignación a Lote 1, 2 y 3 lo define el equipo al marcarlas. Se usa un solo lector; el segundo RC522 queda de repuesto. No se informó el valor de `Versión del chip` (debe ser 0x91 o 0x92).
+- **Por qué:** prueba 6b de la guía de montaje.
+- **Archivos afectados:** ninguno de código
+- **Documentos actualizados:** `decisiones/07-pendientes-y-preguntas.md`
+- **Pendiente derivado:** confirmar la versión del chip y qué UID corresponde a cada lote; marcar físicamente las tarjetas; 6a y 6c siguen aplazadas.
+
+## 2026-11-20 · Tramo 6: se aplazan 6a y 6c por falta de microSD
+- **Quién:** Claude (a pedido del equipo)
+- **Qué cambió:** el equipo no tiene la tarjeta microSD FAT32, así que se salta la prueba 6a (SD sola, `T06a_sd`) y, por depender de ella, la 6c (SD y RC522 juntos). Se sigue con 6b (RC522 solo, `T06b_rfid`). El tramo 6 no se da por aprobado hasta completar 6a y 6c. Sin cambios de diseño ni de pines.
+- **Por qué:** no hay microSD disponible por ahora.
+- **Archivos afectados:** ninguno de código
+- **Documentos actualizados:** `decisiones/07-pendientes-y-preguntas.md`
+- **Pendiente derivado:** conseguir y formatear la microSD en FAT32 (32 GB o menos) antes del tramo 10, donde se exige el registro en la SD; hacer entonces 6a y 6c (si el RC522 falla con la SD conectada, mover la SD al segundo bus SPI).
+
+## 2026-11-20 · Alimentación con módulo LM2596 en lugar del L7805 (tramo 1) y avance de tramos 3 y 4
+- **Quién:** Claude (a pedido de Karen y su equipo)
+- **Qué cambió:** el riel de 5 V pasa a alimentarse con un módulo buck LM2596 ya armado (con disipador y LED), ajustado a 5,00 V sin carga con el potenciómetro multivuelta, en lugar del L7805 discreto de la guía (decisión H19; H7 queda reemplazada). Avance del montaje: tramo 3 (interfaz local) probado y funcionando. Tramo 4: el DS18B20 sumergible lee 22,31 °C con OneWire + DallasTemperature; el GPIO 4 con pull-up funciona; falta confirmar `T04_temperaturas.ino` completo con el DHT11. El diagnóstico descartó interrupciones y solapamiento entre DHT11 y DS18B20 (el código es secuencial y no usa `attachInterrupt`).
+- **Por qué:** el equipo tenía el módulo LM2596 disponible y se probó en el montaje.
+- **Archivos afectados:** `Doc/decisiones/03-hardware-prototipo.md`, `Doc/guia-montaje-por-tramos.md`
+- **Documentos actualizados:** `decisiones/03-hardware-prototipo.md` (H19; H7 reemplazada), `decisiones/07-pendientes-y-preguntas.md`
+- **Pendiente derivado:** medir el riel con el MQ-135 conectado (≥ 4,85 V) y con el servo moviéndose (tramo 9); anotar los voltajes medidos en la hoja de registro; confirmar `T04_temperaturas.ino` completo.
+
 ## 2026-11-19 · Artículo final único para AyC e IoT y revisión de pendientes
 - **Quién:** Claude (a pedido de Karen)
 - **Qué cambió:** se redactó el artículo final en el doc "SIMBIO – Artículo final (AyC e IoT)" (https://claude.ai/artifact/BhhSUsCaAyeT1CUjog75z5), un solo texto para las dos materias: título inscrito en EAiFi, autores Karen y Camila, resumen de ~199 palabras + 5 palabras clave, abstract, introducción con los objetivos textuales (P15), trabajos relacionados (Tabla 1), metodología (protocolo, Figura 1 de arquitectura, hardware 10 L sin ADS1115 ni RTC, modelo FOPDT estimado por balance de energía: τ ≈ 3,7 h y K ≈ 10 °C con UA ≈ 2,5 W/°C; PI por ventana con SIMC; Supabase, Modbus TCP y LabVIEW; comparación de plataformas con criterios técnicos, prácticos y éticos; protocolo de pruebas y métricas), resultados con tablas listas para llenar (marcadas [dato]), discusión con limitaciones, conclusiones y 49 referencias APA 7. Se agregaron cuatro referencias que no estaban en la biblioteca: Skogestad (2003), Modbus Organization (2012), Supabase (s. f.) y Google Firebase (s. f.). Reemplaza al borrador SIMBIO_Articulo_Borrador.docx (que no está en la carpeta).

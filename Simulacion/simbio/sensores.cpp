@@ -65,7 +65,7 @@ static void leerAnalogicos() {
   // --- pH ---
   float pinMv = leerPinMv(PIN_PH, ADC_PROMEDIO);
   bool phValido = pinMv > 50.0f && pinMv < 3250.0f;       // 0 V o saturado = sonda desconectada
-  float mvModulo = pinMv / DIVISOR_ANALOG;
+  float mvModulo = pinMv / DIVISOR_PH;
   if (phValido) {
     E.lec.phMv = isnan(E.lec.phMv) ? mvModulo : (0.7f * E.lec.phMv + 0.3f * mvModulo);  // filtro
     float t = E.lec.okTemp ? E.lec.tempLiq : 25.0f;
@@ -77,7 +77,7 @@ static void leerAnalogicos() {
 
   // --- MQ-135: índice cualitativo 0–100 (voltaje del módulo / 50 mV) ---
   float gasPin = leerPinMv(PIN_MQ135, 32);
-  E.lec.gasMv = gasPin / DIVISOR_ANALOG;
+  E.lec.gasMv = gasPin / DIVISOR_GAS;
   E.lec.gasIdx = constrain(E.lec.gasMv / 50.0f, 0.0f, 100.0f);
   E.lec.okGas = (millis() - arranqueMs) > (uint32_t)GAS_PRECAL_S * 1000UL;   // precalentamiento
 }

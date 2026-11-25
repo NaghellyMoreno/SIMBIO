@@ -4,8 +4,8 @@
   Librerías: OneWire y DallasTemperature (para la temperatura del buffer).
   Conexiones:
     PH-4502C: V+ 5 V, G GND (las dos patas G), Po -> divisor -> GPIO 36. Do y To libres.
-    Po -> 1 kohm -> nodo -> GPIO 36 ;  nodo -> 1 kohm + 820 ohm (en serie) -> GND
-    Capacitor de 0,1 uF entre GPIO 36 y GND.
+    Po -> 820 ohm + 330 ohm (en serie) -> nodo -> GPIO 36 ;  nodo -> 820 ohm -> GND
+    Capacitor de 0,33 uF entre GPIO 36 y GND.
     DS18B20 como en el tramo 4 (GPIO 4 con 4,7 kohm a 3,3 V).
   PASO 0 (con multímetro, antes de este sketch): desconecte la sonda, ponga en corto
     el centro del BNC con su carcasa y gire el potenciómetro de OFFSET hasta que Po
@@ -23,7 +23,7 @@
 #include <DallasTemperature.h>
 
 const int PIN_PH = 36, PIN_DS = 4;
-const float DIVISOR = 1820.0 / 2820.0;   // igual que DIVISOR_ANALOG del firmware
+const float DIVISOR = 820.0 / 1970.0;    // igual que DIVISOR_PH del firmware (820+330 arriba, 820 abajo)
 const float PEND_MIN = 100.0, PEND_MAX = 250.0;   // |mV/pH| aceptable (igual que config.h)
 
 OneWire bus(PIN_DS);
@@ -35,7 +35,7 @@ int nHist = 0;
 
 float leerModuloMv() {
   uint32_t acc = 0;
-  for (int i = 0; i < 100; i++) acc += analogReadMilliVolts(PIN_PH);
+  for (int i = 0; i < 100; i++) { acc += analogReadMilliVolts(PIN_PH); delay(2); }
   return (acc / 100.0) / DIVISOR;          // mV en Po del módulo
 }
 
@@ -70,7 +70,7 @@ void loop() {
   if (nHist < 15) historial[nHist++] = mv;
   else { for (int i = 0; i < 14; i++) historial[i] = historial[i + 1]; historial[14] = mv; }
   float deriva = (nHist == 15) ? fabs(historial[14] - historial[0]) : 999;
-  bool estable = deriva < 3.0;             // < 3 mV en 30 s ≈ 0,02 pH
+  bool estable = deriva < 8.0;             // < 8 mV ≈ 0,06 pH (con 3 mV casi nunca se cumplía por el ruido del ADC)
 
   if (Serial.available()) {
     String c = Serial.readStringUntil('\n');

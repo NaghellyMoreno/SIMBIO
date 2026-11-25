@@ -85,6 +85,8 @@ Separar dos zonas: la de baja tensión (protoboard, ESP32, sensores) y la de agu
 
 ## Tramo 1 – Alimentación (adaptador + L7805)
 
+> **Cambio 2026-11-20 (decisión H19 en `decisiones/03-hardware-prototipo.md`):** se usa un módulo buck LM2596 ya armado en lugar del L7805 discreto. Conectar `IN+`/`IN-` al adaptador sin carga en la salida, girar el potenciómetro multivuelta (~20 vueltas, con embrague) hasta medir 5,00 V entre `OUT+` y `OUT-`, desenchufar y conectar la salida al riel. El criterio de aceptación no cambia. Los pasos del L7805 de abajo quedan solo como referencia.
+
 Objetivo: un riel de 5 V estable que aguante la carga de todo el prototipo. Criterio: 4,90–5,10 V sin carga y **al menos 4,85 V con carga**, con el disipador tibio (se puede tocar 5 s).
 
 **Montaje**
@@ -232,7 +234,7 @@ Objetivo: leer las dos señales de 0–5 V con el ADC1 del ESP32 sin pasar de 3,
 
 **El divisor (igual para los dos)**
 
-Señal del módulo → **1 kΩ** → nodo → GPIO. Del nodo a GND: **1 kΩ + 820 Ω en serie**. Entre el GPIO y GND, un capacitor de **0,1 µF**. Así 5 V del módulo llegan como 3,23 V al pin (factor 0,6454, el `DIVISOR_ANALOG` del firmware).
+Señal del módulo → **680 Ω** → nodo → GPIO. Del nodo a GND: **680 Ω + 330 Ω en serie** (cambio 2026-11-20, decisión H20: no hay resistencias de 1 kΩ ni 820 Ω suficientes; la guía original usaba 1 kΩ arriba y 1 kΩ + 820 Ω abajo). Entre el GPIO y GND, un capacitor de **0,1 µF**. Así 5 V del módulo llegan como 2,99 V al pin (factor 0,5976, el `DIVISOR_ANALOG` del firmware).
 
 Antes de unir el nodo al ESP32: módulo encendido, medir el nodo con el multímetro. **Si marca más de 3,3 V, no conectar.**
 
@@ -463,8 +465,8 @@ Cada cambio al firmware se documenta en `doc/decisiones/04-software-firmware-y-d
 | 3 – Interfaz | Pendiente |  | LEDs, buzzer, LOTE, OK, DIP |  |
 | 4 – Temperaturas | Pendiente |  | T en hielo; T tibia vs referencia |  |
 | 5 – Nivel | Pendiente |  | DIST\_SENSOR\_FONDO\_CM; área; error vs regla |  |
-| 6 – SD y RFID | Pendiente |  | Versión RC522; UIDs de los lotes 1–3; fallos en 10 min |  |
-| 7 – MQ-135 y pH | Pendiente |  | Línea base MQ-135; mV pH 7 y pH 4; pendiente |  |
+| 6 – SD y RFID | 6a y 6b hechas; 6c pendiente | 2026-11-20 (6b); 2026-11-25 (6a) | 6a: SDHC 15.193 MB, 11 líneas leídas, PRUEBA SD: OK. 6b: UIDs `ADB4AB00`, `54E91505`, `F64CFE93`. Versión RC522: por anotar; fallos en 10 min (6c): por medir | Falta confirmar `prueba_t06.csv` con 11 líneas en el computador |
+| 7 – MQ-135 y pH | 7a y 7b hechas (7b con oscilación ± 0,08 pH) | 2026-11-20 (7a); 2026-11-25 (7b) | Línea base MQ-135: 226 mV en el módulo (sketch con factor 0,6454; ~244 mV con el factor real 0,5976); con alcohol +700 % (pin ~1.167 mV); al retirarlo −3 %. pH 7 = 2.866 mV; pH 4 = 3.263 mV; pendiente 132,3 mV/pH (ACEPTADA); vuelta a pH 7: 6,94–7,11 (promedio ~7,03) | Divisor MQ-135: 680 Ω / (680 Ω + 330 Ω). Divisor pH: (820 Ω + 330 Ω) / 820 Ω, factor 0,4162, capacitor 0,33 µF. Sin DS18B20 en la prueba (se supuso 25 °C). Oscilación mayor que el ± 0,05 de la guía |
 | 8 – Potencia | Pendiente |  | Polaridad relés; prueba bombillo; T final del escalón; K, τ, θ |  |
 | 9 – Servo con agua | Pendiente |  | Ángulos; mL por dosis; variación; V riel con servo |  |
 | 10 – Firmware con agua | Pendiente |  | Pendiente pH; % registros en 12 h; % tiempo en ± 0,5 °C; fallas detectadas |  |

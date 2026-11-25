@@ -3,7 +3,7 @@
   ----------------------------------------------------------------------
   Conexiones:
     MQ-135: VCC 5 V (calefactor ~150 mA), GND.
-    AO -> 1 kohm -> nodo -> GPIO 39 ;  nodo -> 1 kohm + 820 ohm (en serie) -> GND
+    AO -> 680 ohm -> nodo -> GPIO 39 ;  nodo -> 680 ohm + 330 ohm (en serie) -> GND
     Capacitor de 0,1 uF entre GPIO 39 y GND.   DO sin conectar.
   ¡Antes de conectar AO al ESP32: mida con el multímetro el voltaje del nodo con el
    sensor encendido. Debe ser menor que 3,3 V!
@@ -16,7 +16,7 @@
   Monitor serie: 115200, "Nueva línea".
 */
 const int PIN_MQ = 39;
-const float DIVISOR = 1820.0 / 2820.0;   // igual que DIVISOR_ANALOG del firmware
+const float DIVISOR = 1010.0 / 1690.0;   // igual que DIVISOR_GAS del firmware
 
 float baseMv = NAN;
 
