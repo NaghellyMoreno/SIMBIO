@@ -45,18 +45,19 @@ Cuando una pregunta se resuelva, se registra la decisión en el documento del te
 - Dónde se publica la web (GitHub Pages, Netlify u otra).
 - Datos públicos con la URL o inicio de sesión simple con Supabase Auth.
 - Crear o no la tabla `mediciones_referencia` para las lecturas del laboratorio (HU-014).
+- Android para HU-001 a HU-004. Definir el mecanismo de instalación de la app Flutter. Acordar si consulta por REST o combina REST y Realtime, la frecuencia de reconciliación de lotes y la recuperación al reconectar o volver a la app. Verificar legibilidad y estados de conexión en un dispositivo y medir HU-015 una vez disponibles ambos clientes.
 
 ## Decisiones pendientes del equipo
 - ~~Unificar la redacción de los objetivos~~ Resuelto el 2026-11-18: se usan los objetivos textuales del equipo (02, P15). Ya están en el VIP, el pptx de IPI y el doc de objetivos; faltan Talleres 1 y 2, artículo e informe de AyC. *2026-11-18: el OE1 de las materias ya coincide con la fase 1 inscrita en el doc de objetivos; faltan talleres, artículo e informe.*
 - Anexo 1: diseño completo o reducido (ver 05).
-- Herramienta de la app: MIT App Inventor o Flutter. *Recomendación del 2026-11-17: MIT App Inventor, por el plazo.*
+- ~~Herramienta de la app~~ Resuelto el 2026-11-21: Flutter (S21).
 - Elegir la publicación del DS18B20.
 - Incluir o no el motor agitador.
 
 ## Trabajo pendiente
 - Actualizar los .docx/.xlsx (formulación, artículo, informe AyC, Canvas) a la configuración del 12 nov (10 L, sin ADS1115/RTC, calentador 25 W, adaptador + L7805).
 - Compilar el firmware en Arduino IDE; crear el proyecto Supabase.
-- Construir web + app.
+- Integrar el panel web con Supabase y verificar sus consultas, permisos, reconexión y actualización en el entorno real.
 - ~~Nombres del equipo, docente, grupo de investigación.~~ Resuelto el 2026-11-15 (ver [08](08-equipo-investigador.md)).
 - Formulación VIP: pegar la metodología d.4 de `Doc/textos/`, corregir OE1 (OD → aireación) y aplicar las correcciones de 06 en d.1 y d.2.
 - Formulación VIP: redactar el título y el resumen ejecutivo (b); llenar el presupuesto (incluir el viaje a la ponencia). ~~d.5–d.8~~ redactadas el 2026-11-17 en `Doc/textos/` (falta pegarlas).

@@ -122,7 +122,7 @@ Base de datos: **Supabase** (PostgreSQL + API REST + tiempo real). Esquema en `s
 ## 5. Alcance
 
 ### Dentro del alcance
-- **Web** (HTML/JS) y **app móvil** (herramienta por decidir; recomendación del 2026-11-17: MIT App Inventor, por el plazo) que **leen** Supabase (S11).
+- **Web** (HTML/JS) y **app móvil** (Flutter, S21) que **leen** Supabase (S11).
 - Panel en vivo del lote activo, histórico y gráficas por lote, línea de tiempo de eventos, lista de lotes, exportación CSV (web) y observaciones del lote.
 
 ### Fuera del alcance (en esta fase)
@@ -239,7 +239,7 @@ Como visitante, quiero una página corta que explique qué hace SIMBIO, las vari
 ---
 
 ## 8. Preguntas abiertas
-1. Herramienta de la app: **MIT App Inventor** (recomendado por plazo) o Flutter (07).
+1. ~~Herramienta de la app~~ Resuelto: **Flutter** (S21).
 2. ¿Dónde se publica la web? (GitHub Pages, Netlify u otra; sin decidir).
 3. ¿Se acepta que cualquiera con la URL vea los datos, o se agrega un inicio de sesión simple con Supabase Auth?
 4. ¿Se crea la tabla de mediciones de referencia (HU-014) o esas mediciones se llevan en una hoja de cálculo aparte?

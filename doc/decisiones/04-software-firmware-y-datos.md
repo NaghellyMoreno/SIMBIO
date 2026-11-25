@@ -16,7 +16,7 @@
 | S8 | Estado del lote y última hora en la flash: el lote **se reanuda** tras un reinicio | 2026-11-13 | Robustez |
 | S9 | Calibración de pH de 2 puntos (buffers 7 y 4) con DIP, guardada en flash y validada (pendiente 100–250 mV/pH) | 2026-11-13 | — |
 | S10 | Semáforo: verde OK, amarillo aviso, rojo + buzzer crítico. Alarmas como máscara de bits (ver README) | 2026-11-13 | — |
-| S11 | Frontend: **web (HTML/JS) + app** (MIT App Inventor o Flutter) leyendo `ultima_lectura` | 2026-11-05 | Pendiente de construir; falta elegir la herramienta de la app |
+| S11 | Frontend: **web (HTML/JS) + app** leyendo `ultima_lectura`. La plataforma Android se define en S21. | 2026-11-05 | Contrato compartido por los clientes |
 | S12 | **Sketches de prueba por tramo** en `Simulacion/pruebas_por_tramo/` (T02 a T09). Entregan los valores de `config.h`: `RELE_ACTIVO_ALTO` (8a), `DIST_SENSOR_FONDO_CM` y `AREA_TANQUE_CM2` (5), `SERVO_CERRADO_GRAD`/`SERVO_ABIERTO_GRAD` (9), `DOSIS_ABIERTA_MS` real (11). El firmware principal pasa a `SIMBIO_SIM 0` en el tramo 10 | 2026-11-18 | Montaje paso a paso (guía de montaje por tramos) |
 | S13 | **Alcance propuesto de web y app** en [../contexto-app-historias-de-usuario.md](../contexto-app-historias-de-usuario.md): solo lectura de Supabase (panel en vivo, semáforo y alarmas, histórico, gráficas, eventos, CSV, completitud) más observaciones del lote; **sin órdenes al prototipo** (el control queda en el ESP32 y la consigna en LabVIEW por Modbus). 16 historias (HU-001 a HU-016) con prioridad A/B/C según M3. *Propuesta: pendiente de revisión del equipo* | 2026-11-21 | Pedido de Karen; precisa S11 |
 | S14 | Desarrollo por tramos con un contrato verificable por tramo. Ver [Agentes para construir SIMBIO](../agentes-simbio.md). | 2026-11-21 | Alinear planeación, implementación y QA con el material del curso y evitar duplicar contexto |
@@ -25,6 +25,8 @@
 | S17 | ~~El prototipo visual y los recursos de marca se organizan en `public/`.~~ Reemplazada por S19 (2026-11-21). | 2026-11-21 | Compartir una referencia visual de la web y la app. |
 | S18 | Las credenciales se configuran localmente en `Simulacion/simbio/secrets.h` a partir de la plantilla versionada. Las exportaciones de Arduino IDE se generan localmente para Wokwi. | 2026-11-21 | Mantener credenciales fuera de Git y evitar versionar archivos de compilación |
 | S19 | Separar [Supabase](../../supabase/), [diseño](../../diseno/) y herramientas de desarrollo de [firmware y simulación](../../Simulacion/). Mantener una sola copia de cada perfil y habilidad en la ruta que carga Codex. | 2026-11-21 | Compartir el esquema entre firmware y clientes y ubicar futuros cambios por componente |
+| S20 | Primer tramo [web](../../web/) de HU-001 a HU-004 con HTML/JS, un adaptador de consulta y suscripción y datos ficticios compatibles con el esquema. El panel evalúa la frescura por hora de captura y conserva la hora de ingesta para trazabilidad. Ver [SPEC](../panel-en-vivo-spec.md). | 2026-11-21 | Reproducir los estados del panel y validar el contrato antes de conectar Supabase |
+| S21 | Desarrollar la app Android de SIMBIO con **Flutter**. | 2026-11-21 | Plataforma elegida para el cliente Android. |
 
 ## Parámetros de control (prototipo real; ajustables en `config.h`)
 | Parámetro | Real | Wokwi |
@@ -44,6 +46,6 @@ Enclavamientos del calentador: no enciende con nivel bajo, sin lectura de nivel 
 ## Pendiente
 - Compilar en Arduino IDE y reportar errores (solo se revisó con g++ y cabeceras simuladas).
 - Crear el proyecto Supabase y poner URL/clave en `simbio/secrets.h`.
-- Construir web + app.
+- Conectar el panel web a Supabase y verificar permisos, actualización y reconexión. Definir la estrategia de actualización e instalación del cliente Flutter.
 - Modo escalón (modo 2 sin lote), PI por ventana de 60 s (encendido mínimo 5 s, anti-windup, enclavamientos con prioridad; sintonía inicial SIMC desde K, τ y θ del escalón) y servidor Modbus TCP con modbus-esp8266 según M9 (estados de salidas como entradas discretas 10001–10004). Instrucciones en la guía de montaje, sección "Instrucciones del código".
 - Solo si las pruebas lo piden: SD en HSPI (tramo 6c) y lectura de pH con cargas apagadas (tramo 10).

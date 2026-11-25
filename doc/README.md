@@ -18,6 +18,10 @@
 | [decisiones/09-alineacion-cuatro-materias.md](decisiones/09-alineacion-cuatro-materias.md) | Alineación con AyC, IoT, Emprendimiento e IPI; cambios de AyC (PI, Modbus, SCADA); hipótesis |
 | [contexto-app-historias-de-usuario.md](contexto-app-historias-de-usuario.md) | Contexto de SIMBIO para la web y la app, actores, alcance, 16 historias de usuario y requisitos no funcionales |
 | [agentes-simbio.md](agentes-simbio.md) | Flujo de agentes, etapas de QA y plan por tramos para web y Android |
+| [panel-en-vivo-spec.md](panel-en-vivo-spec.md) | Contrato y criterios del primer tramo del panel web en vivo |
+| [panel-en-vivo-matriz.md](panel-en-vivo-matriz.md) | Matriz de aceptación del panel web en vivo |
+| [panel-en-vivo-datos.md](panel-en-vivo-datos.md) | Datos de prueba, verificación del contrato y pruebas del adaptador local |
+| [panel-en-vivo-qa.md](panel-en-vivo-qa.md) | Resultados de QA independiente, pasos de reproducción y capturas |
 
 ## Otros archivos de esta carpeta
 - `textos/` — textos listos para pegar en los entregables: sección c (equipo), d.4 (metodología) y d.5–d.9 (resultados, impactos, cronograma, compromisos y bibliografía) de la formulación VIP. Los vigentes son los `*-TRL5.md`, alineados el 2026-11-18 con las fases inscritas en EAiFi 13.0; versiones anteriores en `textos/_respaldo/`.

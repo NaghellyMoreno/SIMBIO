@@ -2,6 +2,22 @@
 
 Entradas de la más reciente a la más antigua. Formato y obligatoriedad: ver [REGLA-documentacion-de-cambios.md](REGLA-documentacion-de-cambios.md).
 
+## 2026-11-21 · Flutter para SIMBIO Android
+- **Quién:** Naghelly y Codex.
+- **Qué cambió:** Se eligió Flutter como plataforma de la app Android de SIMBIO.
+- **Por qué:** Elección de plataforma para implementar el cliente móvil.
+- **Archivos afectados:** `README.md`, `doc/panel-en-vivo-spec.md`, `doc/contexto-app-historias-de-usuario.md`.
+- **Documentos actualizados:** `decisiones/04-software-firmware-y-datos.md` (S21) y `decisiones/07-pendientes-y-preguntas.md`.
+- **Pendiente derivado:** Definir la instalación, la actualización y la recuperación de datos en Android.
+
+## 2026-11-21 · Primer tramo web del panel en vivo
+- **Quién:** Codex y agentes SIMBIO.
+- **Qué cambió:** el panel web muestra el lote activo, las lecturas, las alarmas, los actuadores y la frescura. El entorno local reproduce cambios de lote, reenvíos, atrasos y desconexiones con datos ficticios.
+- **Por qué:** validar HU-001 a HU-004 y el contrato de datos antes de habilitar la conexión a Supabase.
+- **Archivos afectados:** `web/`, `README.md`, `doc/panel-en-vivo-*`.
+- **Documentos actualizados:** `decisiones/04-software-firmware-y-datos.md` (S20) y `decisiones/07-pendientes-y-preguntas.md`.
+- **Pendiente derivado:** probar web contra Supabase, elegir el cliente Android y su estrategia de actualización y medir HU-015 en los dos clientes.
+
 ## 2026-11-21 · Organización del repositorio
 - **Quién:** Codex
 - **Qué cambió:** se separaron el esquema de Supabase, el diseño de interfaz y el script de contexto. Se consolidaron perfiles y habilidad en las rutas que carga Codex.
