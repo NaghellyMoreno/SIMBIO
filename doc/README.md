@@ -16,6 +16,7 @@
 | [decisiones/07-pendientes-y-preguntas.md](decisiones/07-pendientes-y-preguntas.md) | Preguntas abiertas y trabajo pendiente |
 | [decisiones/08-equipo-investigador.md](decisiones/08-equipo-investigador.md) | Integrantes, grupos, tipo de proyecto y roles (formato VIP) |
 | [decisiones/09-alineacion-cuatro-materias.md](decisiones/09-alineacion-cuatro-materias.md) | Alineación con AyC, IoT, Emprendimiento e IPI; cambios de AyC (PI, Modbus, SCADA); hipótesis |
+| [decisiones/10-recipientes-garrafon-y-deposito.md](decisiones/10-recipientes-garrafon-y-deposito.md) | Características del garrafón del caldo y del depósito de melaza diluida |
 
 ## Otros archivos de esta carpeta
 - `textos/` — textos listos para pegar en los entregables: sección c (equipo), d.4 (metodología) y d.5–d.9 (resultados, impactos, cronograma, compromisos y bibliografía) de la formulación VIP. Los vigentes son los `*-TRL5.md`, alineados el 2026-11-18 con las fases inscritas en EAiFi 13.0; versiones anteriores en `textos/_respaldo/`.

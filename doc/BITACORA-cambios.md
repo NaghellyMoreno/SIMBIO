@@ -2,6 +2,14 @@
 
 Entradas de la más reciente a la más antigua. Formato y obligatoriedad: ver [REGLA-documentacion-de-cambios.md](REGLA-documentacion-de-cambios.md).
 
+## 2026-11-25 · Documento de los recipientes: garrafón y depósito de melaza
+- **Quién:** Claude (a pedido del equipo)
+- **Qué cambió:** se creó `decisiones/10-recipientes-garrafon-y-deposito.md` con las características del garrafón de 10 L (niveles 19 y 26 cm, boca, tapa, aislamiento, ubicación) y del depósito de melaza diluida (posición, forma ancha y baja, tapa, manguera, pinza, dilución, dosis y prueba de 24 h), reunidas de la guía de montaje y de los documentos 02, 03 y 04. Sin cambios de diseño.
+- **Por qué:** el equipo pidió dejar por escrito cómo deben ser los recipientes.
+- **Archivos afectados:** `Doc/decisiones/10-recipientes-garrafon-y-deposito.md`, `Doc/README.md`
+- **Documentos actualizados:** `README.md` (índice)
+- **Pendiente derivado:** definir el volumen y material del depósito, la dilución final y los mL por dosis (protocolo del lote), y medir la boca y el área del garrafón en el tramo 5.
+
 ## 2026-11-25 · Firmware: divisores separados para pH y MQ-135
 - **Quién:** Claude (a pedido del equipo)
 - **Qué cambió:** `DIVISOR_ANALOG` se reemplazó por `DIVISOR_PH = 820/1970` (0,4162) y `DIVISOR_GAS = 1010/1690` (0,5976) en `Simulacion/simbio/config.h`; `sensores.cpp` usa `DIVISOR_PH` para el pH y `DIVISOR_GAS` para el MQ-135. Los comentarios de T07a y T07b apuntan a las nuevas constantes. Sin cambios de lógica.
