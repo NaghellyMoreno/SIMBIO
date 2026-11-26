@@ -16,3 +16,6 @@
 # Cachés de Python
 __pycache__/
 *.py[cod]
+
+# Configuración local del panel web (URL y clave de Supabase)
+/web/config.mjs

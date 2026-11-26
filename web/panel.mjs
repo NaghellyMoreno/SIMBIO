@@ -1,13 +1,41 @@
 import { crearFuenteLocal, escenarios } from './datos.mjs';
 import { observarPanel } from './estado.mjs';
 import { avisoFrescura, icono, panelHTML } from './presentacion.mjs';
+import { configuracionValida, crearFuenteSupabase } from './supabase.mjs';
 
+const parametros = new URLSearchParams(location.search);
+
+// Supabase si web/config.mjs tiene URL y clave; datos locales si falta o con ?fuente=local
+async function cargarSupabase() {
+  if (parametros.get('fuente') === 'local') return null;
+  try {
+    const { supabase } = await import('./config.mjs');
+    return configuracionValida(supabase) ? supabase : null;
+  } catch {
+    return null;
+  }
+}
+
+const configSupabase = await cargarSupabase();
+const modoLocal = !configSupabase;
 const selector = document.querySelector('#escenario');
-const solicitado = new URLSearchParams(location.search).get('escenario');
+const solicitado = parametros.get('escenario');
 const escenarioInicial = escenarios.some(({ id }) => id === solicitado) ? solicitado : 'activo';
-let relojControlado = escenarioInicial === 'limite' ? Date.now() : null;
+let relojControlado = modoLocal && escenarioInicial === 'limite' ? Date.now() : null;
 const ahora = () => relojControlado ?? Date.now();
-const fuente = crearFuenteLocal({ escenario: escenarioInicial, ahora });
+const fuente = modoLocal
+  ? crearFuenteLocal({ escenario: escenarioInicial, ahora })
+  : crearFuenteSupabase(configSupabase);
+
+const etiquetaFuente = document.querySelector('.source-label');
+if (!modoLocal) document.querySelector('.demo').remove();
+
+function mostrarFuente(conectado) {
+  if (modoLocal) return;
+  etiquetaFuente.lastChild.textContent = conectado ? ' En vivo · Supabase' : ' Supabase · sin conexión';
+  etiquetaFuente.classList.toggle('live', conectado);
+}
+mostrarFuente(true);
 
 const contenido = document.querySelector('#snapshot');
 const estadoConexion = document.querySelector('#connection-status');
@@ -39,6 +67,7 @@ function mostrar({ estado, snapshot }) {
   if (estado === 'error') texto = 'Error al consultar los datos del panel.';
   if (!conectado && snapshot) texto += ' Se muestran datos anteriores.';
   avisoConexion.hidden = conectado;
+  mostrarFuente(conectado);
   escribir(estadoConexion, texto);
   reintentar.hidden = conectado;
   navegacion.hidden = !snapshot?.lectura;
@@ -47,8 +76,18 @@ function mostrar({ estado, snapshot }) {
   actualizarFrescura();
 }
 
-const panel = observarPanel(fuente, mostrar, () => navigator.onLine);
+const fuenteObservada = {
+  subscribe: fuente.subscribe,
+  getSnapshot: () => fuente.getSnapshot().catch((error) => {
+    console.warn('[SIMBIO]', error.message, error.detalle ?? '');
+    throw error;
+  }),
+};
+const panel = observarPanel(fuenteObservada, mostrar, () => navigator.onLine);
 
+if (modoLocal) iniciarDemo();
+
+function iniciarDemo() {
 for (const { id, etiqueta } of escenarios) {
   selector.add(new Option(etiqueta, id));
 }
@@ -107,6 +146,8 @@ for (const boton of document.querySelectorAll('[data-accion]')) {
     mostrarDemo();
   });
 }
+mostrarDemo();
+}
 reintentar.addEventListener('click', panel.reconciliar);
 
 let reloj;
@@ -127,5 +168,4 @@ window.addEventListener('pageshow', (evento) => {
   if (evento.persisted) iniciar();
 });
 
-mostrarDemo();
 iniciar();
