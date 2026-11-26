@@ -316,6 +316,7 @@ void evento(const char *tipo, const String &detalle) {
   String json;
   serializeJson(d, json);
   colaAgregar('E', json);
+  telegramEvento(tipo, detalle);
 }
 
 void encolarLote(bool cerrado) {

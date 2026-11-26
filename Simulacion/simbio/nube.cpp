@@ -99,6 +99,7 @@ static void tareaNube(void *) {
       WiFi.disconnect();
       conectarWifi();
     }
+    if (conectado) telegramAtender();
     if (conectado && !nubeConfigurada() && !avisoSinConfig) {
       avisoSinConfig = true;
       Serial.println("[NUBE] Supabase no configurado (simbio/secrets.h): solo se guarda en la SD");
@@ -118,5 +119,5 @@ void nubeInicio() {
   WiFi.setAutoReconnect(true);
   conectarWifi();
   ultimoIntentoWifi = millis();
-  xTaskCreatePinnedToCore(tareaNube, "nube", 16384, nullptr, 1, nullptr, 0);
+  xTaskCreatePinnedToCore(tareaNube, "nube", 20480, nullptr, 1, nullptr, 0);
 }

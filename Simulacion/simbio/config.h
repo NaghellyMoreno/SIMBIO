@@ -22,7 +22,7 @@
 #endif
 
 #define DISPOSITIVO_ID "SIMBIO-01"
-#define VERSION_FW     "1.0.0"
+#define VERSION_FW     "1.1.0"
 
 // ---------------------------------------------------------------------
 //  Pines del ESP32 (plan del 12 nov 2026, sin I2C)
@@ -125,3 +125,13 @@
 #define NTP_1              "pool.ntp.org"
 #define NTP_2              "time.google.com"
 #define EPOCH_VALIDO       1700000000UL
+
+// ---------------------------------------------------------------------
+//  Telegram (token y chat en secrets.h)
+// ---------------------------------------------------------------------
+#define TG_SONDEO_MS       SIM_O_REAL(4000, 8000)   // cada cuánto se leen los comandos
+#define TG_REPETIR_S       SIM_O_REAL(60, 1800)     // una misma alarma no se repite antes de este tiempo
+#define TG_AVISAR_AVISOS   1                        // 1: también avisos (amarillo); 0: solo críticas
+#define TG_AVISAR_DOSIS    1                        // 1: avisar cada dosis de melaza
+#define TG_COLA_MAX        12                       // mensajes en espera (se descarta el más antiguo)
+#define TG_TEXTO_MAX       640

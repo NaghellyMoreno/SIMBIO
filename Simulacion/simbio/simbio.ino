@@ -56,9 +56,10 @@ void imprimirEstado() {
                 E.sal.valvula ? "ABIERTA" : "cerrada", E.lote.aireS / 60.0f, E.lote.dosis);
   Serial.printf(" Alarmas: %s%s\n", textoAlarmas(E.alarmas).c_str(),
                 (E.silenciadas ? " (sonido silenciado)" : ""));
-  Serial.printf(" WiFi %s | SD %s | RFID %s | Nube: %s, %lu pendientes\n",
+  Serial.printf(" WiFi %s | SD %s | RFID %s | Nube: %s, %lu pendientes | Telegram: %s, %lu en cola\n",
                 E.wifiOk ? "OK" : "no", E.sdOk ? "OK" : "no", E.rfidOk ? "OK" : "no",
-                nubeConfigurada() ? "Supabase" : "sin configurar", (unsigned long)colaPendientes());
+                nubeConfigurada() ? "Supabase" : "sin configurar", (unsigned long)colaPendientes(),
+                telegramConfigurado() ? "activo" : "sin configurar", (unsigned long)telegramPendientes());
   Serial.println("------------------------------------------------------------------");
 }
 
@@ -73,6 +74,7 @@ static void ayuda() {
     "  csv           muestra el CSV del lote actual\n"
     "  calreset      vuelve a la calibración de pH por defecto\n"
     "  wifi          estado de la red\n"
+    "  telegram      envía un mensaje de prueba al chat de Telegram\n"
     "  reiniciar     reinicia el ESP32 (prueba de reanudación del lote)\n"
     "Operación: tarjeta RFID -> LOTE para iniciar | LOTE 2,5 s para cerrar | OK silencia\n"
     "           DIP 1 en ON = calibración de pH\n");
@@ -102,6 +104,11 @@ static void comandos() {
     else if (cmd == "calreset") calRestablecer();
     else if (cmd == "wifi") Serial.printf("[WIFI] %s, IP %s, RSSI %d\n", E.wifiOk ? "conectado" : "desconectado",
                                           WiFi.localIP().toString().c_str(), WiFi.RSSI());
+    else if (cmd == "telegram") {
+      if (!telegramConfigurado()) Serial.println("[TELEGRAM] Sin TELEGRAM_TOKEN en secrets.h");
+      else if (!strlen(TELEGRAM_CHAT_ID)) Serial.println("[TELEGRAM] Falta TELEGRAM_CHAT_ID: escriba /start al bot");
+      else { telegramEncolar(String("🔔 Mensaje de prueba de ") + DISPOSITIVO_ID); Serial.println("[TELEGRAM] Prueba encolada"); }
+    }
     else if (cmd == "reiniciar") { if (E.lote.activo) loteGuardar(); delay(100); ESP.restart(); }
     else Serial.println("Comando no reconocido. Escriba \"ayuda\".");
   }
@@ -117,6 +124,7 @@ void setup() {
   Serial.println("==================================================================");
 
   spiMutex = xSemaphoreCreateMutex();
+  telegramInicio();   // antes de loteInicio: la reanudación de un lote ya genera un aviso
 
   // Bus SPI compartido: RC522 (CS 5) y SD (CS 26). Ambos CS en alto antes de iniciar.
   pinMode(PIN_RFID_SS, OUTPUT);
@@ -141,6 +149,7 @@ void loop() {
   actuadoresActualizar();
   tiempoActualizar();
   registroActualizar();
+  telegramActualizar();
   comandos();
   delay(5);
 }

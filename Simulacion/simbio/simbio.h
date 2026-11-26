@@ -6,6 +6,14 @@
 #include "config.h"
 #include "secrets.h"
 
+// Valores por defecto para un secrets.h anterior a Telegram
+#ifndef TELEGRAM_TOKEN
+#define TELEGRAM_TOKEN ""
+#endif
+#ifndef TELEGRAM_CHAT_ID
+#define TELEGRAM_CHAT_ID ""
+#endif
+
 // ---------------- Alarmas (máscara de bits) ----------------
 enum : uint32_t {
   AL_NIVEL_BAJO   = 1u << 0,   // crítica: calentador descubierto
@@ -135,6 +143,15 @@ void sdVolcarCsvLote();
 // ---------------- nube.cpp ----------------
 void nubeInicio();
 bool nubeConfigurada();
+
+// ---------------- telegram.cpp ----------------
+void telegramInicio();
+bool telegramConfigurado();
+void telegramEvento(const char *tipo, const String &detalle);
+void telegramActualizar();      // desde loop() (núcleo 1)
+void telegramEncolar(const String &texto);
+void telegramAtender();          // solo desde la tarea de red (núcleo 0)
+uint32_t telegramPendientes();
 
 // ---------------- main.cpp ----------------
 void imprimirEstado();
