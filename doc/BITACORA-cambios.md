@@ -2,6 +2,14 @@
 
 Entradas de la más reciente a la más antigua. Formato y obligatoriedad: ver [REGLA-documentacion-de-cambios.md](REGLA-documentacion-de-cambios.md).
 
+## 2026-11-25 · Telegram en el firmware y panel web conectado a Supabase
+- **Quién:** Naghelly y Claude.
+- **Qué cambió:** firmware 1.1.0 con `telegram.cpp`: avisos de alarmas y eventos del lote, comandos de consulta, modo de configuración que informa el chat_id y comando serie `telegram`. El panel web lee Supabase con `web/supabase.mjs` cuando existe `web/config.mjs`. Se agregaron el simulador del ESP32 para Supabase, la verificación de Supabase y la configuración de Telegram (`scripts/`). También se agregaron un PostgREST de prueba, 9 pruebas nuevas y una prueba de punta a punta en Chromium.
+- **Por qué:** entregar la cadena completa ESP32 → Supabase → web y Telegram, compilada y probada.
+- **Archivos afectados:** `Simulacion/simbio/` (`telegram.cpp`, `config.h`, `simbio.h`, `simbio.ino`, `nube.cpp`, `registro.cpp`, `secrets.h.example`), `Simulacion/README.md`, `web/` (`supabase.mjs`, `config.example.mjs`, `panel.mjs`, `panel.css`, `tests/`), `scripts/`, `doc/qa/panel-supabase/`, `.gitignore`, `README.md`.
+- **Documentos actualizados:** `decisiones/04-software-firmware-y-datos.md` (S22, S23 y pendientes), `decisiones/07-pendientes-y-preguntas.md`, `integracion-supabase-telegram.md` (nuevo), `README.md` de `doc/`.
+- **Pendiente derivado:** crear el proyecto Supabase y el bot. Verificar en Wokwi y en el prototipo con los pasos 2 a 7 de la integración. Agregar `TELEGRAM_TOKEN` y `TELEGRAM_CHAT_ID` a cada `secrets.h` local.
+
 ## 2026-11-21 · Flutter para SIMBIO Android
 - **Quién:** Naghelly y Codex.
 - **Qué cambió:** Se eligió Flutter como plataforma de la app Android de SIMBIO.

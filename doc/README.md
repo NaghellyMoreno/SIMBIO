@@ -22,6 +22,7 @@
 | [panel-en-vivo-matriz.md](panel-en-vivo-matriz.md) | Matriz de aceptación del panel web en vivo |
 | [panel-en-vivo-datos.md](panel-en-vivo-datos.md) | Datos de prueba, verificación del contrato y pruebas del adaptador local |
 | [panel-en-vivo-qa.md](panel-en-vivo-qa.md) | Resultados de QA independiente, pasos de reproducción y capturas |
+| [integracion-supabase-telegram.md](integracion-supabase-telegram.md) | Flujo ESP32 → Supabase → web y Telegram, puesta en marcha paso a paso, pruebas ejecutadas y seguridad |
 
 ## Otros archivos de esta carpeta
 - `textos/` — textos listos para pegar en los entregables: sección c (equipo), d.4 (metodología) y d.5–d.9 (resultados, impactos, cronograma, compromisos y bibliografía) de la formulación VIP. Los vigentes son los `*-TRL5.md`, alineados el 2026-11-18 con las fases inscritas en EAiFi 13.0; versiones anteriores en `textos/_respaldo/`.

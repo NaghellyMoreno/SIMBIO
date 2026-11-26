@@ -1,6 +1,6 @@
 # 04 · Software: firmware, simulación, base de datos y frontend
 
-**Estado:** vigente · **Última actualización:** 2026-11-21
+**Estado:** vigente · **Última actualización:** 2026-11-25
 **Componentes:** [firmware y simulación](../../Simulacion/README.md), [esquema Supabase](../../supabase/esquema.sql) y [diseño de interfaz](../../diseno/).
 
 ## Decisiones
@@ -27,6 +27,8 @@
 | S19 | Separar [Supabase](../../supabase/), [diseño](../../diseno/) y herramientas de desarrollo de [firmware y simulación](../../Simulacion/). Mantener una sola copia de cada perfil y habilidad en la ruta que carga Codex. | 2026-11-21 | Compartir el esquema entre firmware y clientes y ubicar futuros cambios por componente |
 | S20 | Primer tramo [web](../../web/) de HU-001 a HU-004 con HTML/JS, un adaptador de consulta y suscripción y datos ficticios compatibles con el esquema. El panel evalúa la frescura por hora de captura y conserva la hora de ingesta para trazabilidad. Ver [SPEC](../panel-en-vivo-spec.md). | 2026-11-21 | Reproducir los estados del panel y validar el contrato antes de conectar Supabase |
 | S21 | Desarrollar la app Android de SIMBIO con **Flutter**. | 2026-11-21 | Plataforma elegida para el cliente Android. |
+| S22 | **Avisos por Telegram desde el ESP32** (firmware 1.1.0, `telegram.cpp`): Bot API por HTTPS, sin servidor intermedio ni librería nueva. Avisa de alarmas (críticas, avisos y solución de críticas), inicio/cierre/reanudación de lote, dosis y calibración. Comandos **solo de consulta** (`/estado`, `/alarmas`, `/lote`, `/ayuda`), respetando S13. Solo responde a `TELEGRAM_CHAT_ID` (privado o grupo). Corre en la tarea de red del núcleo 0 con cola de 12 mensajes; anti-repetición por alarma (`TG_REPETIR_S`). Token y chat en `secrets.h` (S18). Ver [integración](../integracion-supabase-telegram.md) | 2026-11-25 | Pedido de Naghelly: conexión con Telegram. Se descartó enviarlo desde Supabase (Edge Function + webhook): agrega infraestructura y no avisaría sin Supabase. También se descartó la librería UniversalTelegramBot: ArduinoJson y HTTPClient ya bastan |
+| S23 | **Panel web conectado a Supabase** (`web/supabase.mjs`): mismo contrato que el adaptador local (S20), consulta REST con la clave pública cada **10 s** (PV-04 pide ≤ 60 s), solo GET. Configuración en `web/config.mjs` (ignorado por Git, plantilla `config.example.mjs`); sin él o con `?fuente=local` se usan los datos de prueba. Realtime queda opcional: `lotes` no está publicado y la consulta periódica cumple el criterio | 2026-11-25 | Pendiente de S20. Probado con un PostgREST simulado y Chromium; falta verificar contra el proyecto real |
 
 ## Parámetros de control (prototipo real; ajustables en `config.h`)
 | Parámetro | Real | Wokwi |
@@ -45,7 +47,9 @@ Enclavamientos del calentador: no enciende con nivel bajo, sin lectura de nivel 
 
 ## Pendiente
 - Compilar en Arduino IDE y reportar errores (solo se revisó con g++ y cabeceras simuladas).
-- Crear el proyecto Supabase y poner URL/clave en `simbio/secrets.h`.
-- Conectar el panel web a Supabase y verificar permisos, actualización y reconexión. Definir la estrategia de actualización e instalación del cliente Flutter.
+- ~~Compilar en Arduino IDE~~ Hecho el 2026-11-25 con el arduino-cli de Arduino IDE 2 (núcleo 3.3.12), modos simulación y real.
+- Crear el proyecto Supabase y poner URL/clave en `simbio/secrets.h` y `web/config.mjs`; seguir los pasos 2 a 4 de la [integración](../integracion-supabase-telegram.md).
+- ~~Conectar el panel web a Supabase~~ Implementado (S23); falta verificar permisos, actualización y reconexión contra el proyecto real. Definir la estrategia de actualización e instalación del cliente Flutter.
+- Crear el bot de Telegram y probar los avisos en Wokwi y en el prototipo (S22, pasos 5 a 7).
 - Modo escalón (modo 2 sin lote), PI por ventana de 60 s (encendido mínimo 5 s, anti-windup, enclavamientos con prioridad; sintonía inicial SIMC desde K, τ y θ del escalón) y servidor Modbus TCP con modbus-esp8266 según M9 (estados de salidas como entradas discretas 10001–10004). Instrucciones en la guía de montaje, sección "Instrucciones del código".
 - Solo si las pruebas lo piden: SD en HSPI (tramo 6c) y lectura de pH con cargas apagadas (tramo 10).

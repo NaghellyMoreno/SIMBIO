@@ -1,6 +1,6 @@
 # SIMBIO – Simulación del prototipo en Wokwi (Arduino IDE + VS Code)
 
-Simulación completa del prototipo SIMBIO: ESP32 con 6 entradas y 4 salidas, control del proceso, trazabilidad por lote con RFID, registro en SD y envío a Supabase.
+Simulación completa del prototipo SIMBIO: ESP32 con 6 entradas y 4 salidas, control del proceso, trazabilidad por lote con RFID, registro en SD, envío a Supabase y avisos por Telegram.
 
 **Arduino IDE** compila el firmware y **VS Code** solo ejecuta Wokwi, porque Wokwi no tiene extensión para Arduino IDE.
 El **mismo firmware** sirve para Wokwi y para el ESP32 real: se cambia con una línea en `simbio/config.h`.
@@ -13,8 +13,8 @@ Simulacion/
 └── simbio/               SKETCH de Arduino IDE (abrir simbio.ino)
     ├── simbio.ino        programa principal y comandos del monitor serie
     ├── config.h          MODO (simulación/real), pines y parámetros
-    ├── secrets.h.example  plantilla para WiFi y Supabase
-    └── sensores, control, actuadores, lote, registro, nube (.cpp) + simbio.h
+    ├── secrets.h.example  plantilla para WiFi, Supabase y Telegram
+    └── sensores, control, actuadores, lote, registro, nube, telegram (.cpp) + simbio.h
 ```
 
 ---
@@ -79,7 +79,7 @@ En Wokwi los tiempos van acelerados (ver la tabla de la sección 6). Al hacer cl
 | 9 | Potenciómetro de pH a la derecha | El pH baja; con pH < 3 se pone en rojo. Pasados 120 s, pH > 6,5 da amarillo (no acidifica) |
 | 10 | Sensor de gas → subir ppm | Amarillo `gas_alto` |
 | 11 | DIP 1 en ON | Calibración: amarillo fijo + verde intermitente, salidas apagadas. Potenciómetro → **OK** (pH 7). Girarlo a la derecha ~100 pasos → **OK** (pH 4). DIP en OFF |
-| 12 | Escribir `reiniciar` | El ESP32 reinicia y **reanuda el mismo lote** (evento `reanudacion`) |
+| 12 | Escribir `reiniciar` | El ESP32 reinicia y **reanuda el mismo lote** (evento `reanudacion`). Con Telegram configurado llega «El equipo se reinició y reanudó el lote…» |
 | 13 | Escribir `csv` | Muestra el CSV del lote guardado en la SD |
 | 14 | Mantener **LOTE** 2,5 s | `*** LOTE … CERRADO ***` con duración, minutos de aire y número de dosis |
 
@@ -98,6 +98,34 @@ Sin Supabase todo funciona igual y los datos quedan en la SD.
 5. Exporta el binario de nuevo, simula e inicia un lote. En *Table Editor* verás `lotes`, `lecturas` y `eventos` llenándose. La vista `ultima_lectura` es la que conviene usar para la web y la app.
 
 El envío corre en una tarea aparte (núcleo 0), así el control nunca se detiene. Si no hay red, los registros esperan en `/cola.txt` de la SD y se suben al volver la conexión, sin duplicados.
+
+**Comprobar sin Wokwi:** desde la raíz, `SUPABASE_URL=… SUPABASE_KEY=… node scripts/simular-esp32.mjs --cerrar` escribe un lote y lecturas con las mismas peticiones del firmware, y `node scripts/verificar-supabase.mjs` (mismas variables) lee lo que ve el panel web. Para ver el panel conectado, copia `web/config.example.mjs` como `web/config.mjs` con la misma URL y clave (ver el [README raíz](../README.md)).
+
+## 4b. Avisos por Telegram (opcional)
+
+El ESP32 escribe directamente al chat de Telegram. No hace falta servidor ni librería adicional. Sin token, todo funciona igual.
+
+1. En Telegram, abre **@BotFather** → `/newbot` → elige nombre y usuario. Copia el **token** (`123456789:AA…`).
+2. Pon el token en `simbio/secrets.h`:
+   ```c
+   #define TELEGRAM_TOKEN   "123456789:AA..."
+   #define TELEGRAM_CHAT_ID ""
+   ```
+   Si tu `secrets.h` es anterior, agrega estas dos líneas (están en `secrets.h.example`).
+3. **Obtener el chat_id** (una de dos formas):
+   - Carga el firmware y escribe `/start` al bot: mientras `TELEGRAM_CHAT_ID` esté vacío, el bot responde con tu chat_id.
+   - O desde la raíz: `TELEGRAM_TOKEN=… node scripts/telegram-config.mjs` lista los chats que escribieron al bot. Con `--probar <chat_id>` envía un mensaje de prueba.
+
+   Para avisar a todo el equipo, crea un grupo, agrega el bot, escribe `/start@TuBot` y usa el chat_id del grupo (empieza por `-`).
+4. Pon el chat_id en `TELEGRAM_CHAT_ID`, exporta el binario de nuevo (o carga al ESP32) y escribe `telegram` en el monitor serie: llega un mensaje de prueba.
+
+**Qué avisa:** encendido del equipo, inicio y cierre de lote (con duración, aire y dosis), alarmas críticas (🔴) y su solución (✅), avisos (🟡), dosis de melaza y dosis pospuestas, reanudación tras un reinicio, calibración de pH, cambio de consigna y tarjeta ajena. Una misma alarma intermitente no se repite antes de `TG_REPETIR_S` (60 s en Wokwi, 30 min en el real). Si sigue activa al vencer ese tiempo, se avisa otra vez.
+
+**Comandos (solo consulta):** `/estado` (lecturas, actuadores, alarmas, red y cola), `/alarmas`, `/lote` y `/ayuda`. El bot no da órdenes al prototipo (S13): el control sigue en el ESP32. Solo responde al chat de `TELEGRAM_CHAT_ID` e ignora los demás.
+
+**Ajustes en `config.h`:** `TG_AVISAR_AVISOS` (0 = solo críticas), `TG_AVISAR_DOSIS`, `TG_REPETIR_S` y `TG_SONDEO_MS` (cada cuánto se leen los comandos).
+
+Los mensajes se envían desde la tarea de red (núcleo 0). Si no hay red, esperan en una cola de 12 mensajes y, si se llena, se descarta el más antiguo. Telegram no reemplaza el registro: la trazabilidad sigue en la SD y en Supabase.
 
 ## 5. Funciones del firmware
 
@@ -153,6 +181,8 @@ Todos los valores están en `simbio/config.h` (macro `SIM_O_REAL`).
 - **Falta una librería (`No such file or directory`):** instálala desde el Library Manager (lista en la sección 1).
 - **WiFi no conecta en Wokwi:** revisa la licencia y la conexión a internet. La red es `Wokwi-GUEST`.
 - **`[NUBE] … HTTP 401/403`:** la clave o las políticas RLS están mal; vuelve a ejecutar `esquema.sql`. **`HTTP 404`:** la URL está mal o faltan las tablas.
+- **`[TELEGRAM] Token inválido`:** revisa `TELEGRAM_TOKEN`. **`HTTP 409`:** otro programa lee el bot (cierra `telegram-config.mjs`) o el bot tiene un webhook. **No llegan avisos:** revisa `TELEGRAM_CHAT_ID` y escribe `telegram` en el monitor serie.
+- **Memoria del programa:** con Supabase y Telegram configurados el firmware ocupa ~89 % de la partición por defecto. Si un cambio futuro no cabe, elige *Tools → Partition Scheme → Huge APP (3MB No OTA/1MB SPIFFS)*.
 - **Cualquier otro error de compilación:** copia el mensaje completo y compártelo.
 
 ## Pruebas por tramo del montaje real

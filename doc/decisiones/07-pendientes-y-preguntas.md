@@ -1,6 +1,6 @@
 # 07 · Pendientes y preguntas abiertas
 
-**Última actualización:** 2026-11-21
+**Última actualización:** 2026-11-25
 
 Cuando una pregunta se resuelva, se registra la decisión en el documento del tema, se tacha aquí y se anota en la bitácora.
 
@@ -56,8 +56,10 @@ Cuando una pregunta se resuelva, se registra la decisión en el documento del te
 
 ## Trabajo pendiente
 - Actualizar los .docx/.xlsx (formulación, artículo, informe AyC, Canvas) a la configuración del 12 nov (10 L, sin ADS1115/RTC, calentador 25 W, adaptador + L7805).
-- Compilar el firmware en Arduino IDE; crear el proyecto Supabase.
-- Integrar el panel web con Supabase y verificar sus consultas, permisos, reconexión y actualización en el entorno real.
+- ~~Compilar el firmware en Arduino IDE~~ Hecho el 2026-11-25 (04, S22). Falta crear el proyecto Supabase.
+- ~~Integrar el panel web con Supabase~~ Implementado el 2026-11-25 (04, S23). Falta verificar consultas, permisos, reconexión y actualización con el proyecto real ([pasos](../integracion-supabase-telegram.md)).
+- Crear el bot de Telegram del equipo (@BotFather), decidir si los avisos van a un grupo del equipo y probarlos en Wokwi y en el prototipo (04, S22).
+- Decidir si Telegram avisa también los avisos amarillos o solo las alarmas críticas (`TG_AVISAR_AVISOS`). *Por ahora: avisa ambos.*
 - ~~Nombres del equipo, docente, grupo de investigación.~~ Resuelto el 2026-11-15 (ver [08](08-equipo-investigador.md)).
 - Formulación VIP: pegar la metodología d.4 de `Doc/textos/`, corregir OE1 (OD → aireación) y aplicar las correcciones de 06 en d.1 y d.2.
 - Formulación VIP: redactar el título y el resumen ejecutivo (b); llenar el presupuesto (incluir el viaje a la ponencia). ~~d.5–d.8~~ redactadas el 2026-11-17 en `Doc/textos/` (falta pegarlas).
