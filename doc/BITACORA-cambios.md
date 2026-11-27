@@ -2,6 +2,12 @@
 
 Entradas de la más reciente a la más antigua. Formato y obligatoriedad: ver [REGLA-documentacion-de-cambios.md](REGLA-documentacion-de-cambios.md).
 
+## 2026-11-27 · Commits e integración a main por agentes
+- **Quién:** Naghelly y Codex.
+- **Qué cambió:** se documentó la autorización para que los agentes registren sus cambios y el coordinador o su delegado integre tramos autorizados a main con evidencia de QA.
+- **Archivos afectados:** `AGENTS.md` y `doc/agentes-simbio.md`.
+- **Pendiente derivado:** cada operación usa los permisos efectivos de la sesión y las protecciones configuradas en el remoto.
+
 ## 2026-11-27 · Vercel y acceso por productor en Telegram
 - **Quién:** Naghelly y Codex.
 - **Qué cambió:** se aprobó MA-1 en Vercel con registro por productor y acceso privado a lotes asignados.

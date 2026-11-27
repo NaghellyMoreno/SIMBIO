@@ -49,9 +49,16 @@ Vincula RNF-001 a RNF-008 a los tramos donde se puedan observar. La elección de
 
 ## Entregas breves entre roles
 
-Usa un paquete por tramo con HU/RNF, referencias de decisión, contrato y archivos asignados. Cada agente agrega únicamente sus cambios, evidencia y preguntas que afectan el siguiente paso. Si cambia un campo o criterio, actualiza el contrato compartido y revisa los casos afectados antes de integrar. El equipo resuelve decisiones de alcance y revisa la evidencia antes de aprobar.
+Usa un paquete por tramo con HU/RNF, referencias de decisión, contrato y archivos asignados. Cada agente agrega únicamente sus cambios, evidencia y preguntas que afectan el siguiente paso. Si cambia un campo o criterio, actualiza el contrato compartido y revisa los casos afectados antes de integrar. El equipo resuelve decisiones de alcance. El coordinador integra el trabajo autorizado con la evidencia de QA.
 
 Para el panel en vivo, QA debe distinguir lote ausente, lote activo sin lecturas y datos atrasados. Como Realtime publica lecturas y eventos y la vista selecciona por mayor `t_lote_s`, define cómo reconocer inicio, cambio y cierre antes de recibir otra lectura. Aclara qué hacer con varios lotes activos y qué reloj mide frescura: `ts` representa la captura y `recibido_en` la ingesta. Un reenvío antiguo debe conservar su condición de dato histórico. Incluye la máscara `33`, el límite de más de cinco minutos, horas estimadas, nulos y reconexión. Mide por separado el criterio de actualización de HU-001 y la latencia de HU-015. Si un entorno no está disponible, registra sus casos como pendientes de ejecución.
+
+## Commits e integración a main
+
+1. Cada agente puede registrar los cambios de su encargo en la rama de trabajo. Revisa el diff preparado y agrega las rutas explícitamente. Si la rama y el índice son compartidos, el coordinador ordena los commits de uno en uno.
+2. QA registra el SHA probado, el resultado de las verificaciones aplicables y su dictamen. El coordinador o su delegado comprueba el remoto y actualiza su referencia a `origin/main`. Si el código cambia al integrar, repite las verificaciones afectadas sobre el resultado.
+3. Si el destino permite integración directa y puede avanzar sin divergencias, usa fast-forward. Si requiere revisión o checks remotos, publica la rama y usa un pull request. Fusiona cuando se cumplan los requisitos configurados en el repositorio. Resuelve conflictos conservando los cambios de ambas partes y vuelve a probar.
+4. Verifica que el commit de integración esté en el `main` remoto. En la entrega, informa el SHA y el resultado de pruebas, o el permiso o requisito que bloqueó el commit, la mezcla o el push.
 
 ## Herramientas para reducir contexto
 
