@@ -1,6 +1,6 @@
 # 04 · Software: firmware, simulación, base de datos y frontend
 
-**Estado:** vigente · **Última actualización:** 2026-11-25
+**Estado:** vigente · **Última actualización:** 2026-11-27
 **Componentes:** [firmware y simulación](../../Simulacion/README.md), [esquema Supabase](../../supabase/esquema.sql) y [diseño de interfaz](../../diseno/).
 
 ## Decisiones
@@ -28,6 +28,8 @@
 | S20 | Primer tramo [web](../../web/) de HU-001 a HU-004 con HTML/JS, un adaptador de consulta y suscripción y datos ficticios compatibles con el esquema. El panel evalúa la frescura por hora de captura y conserva la hora de ingesta para trazabilidad. Ver [SPEC](../panel-en-vivo-spec.md). | 2026-11-21 | Reproducir los estados del panel y validar el contrato antes de conectar Supabase |
 | S21 | Desarrollar la app Android de SIMBIO con **Flutter**. | 2026-11-21 | Plataforma elegida para el cliente Android. |
 | S22 | **Avisos por Telegram desde el ESP32** (firmware 1.1.0, `telegram.cpp`): Bot API por HTTPS, sin servidor intermedio ni librería nueva. Avisa de alarmas (críticas, avisos y solución de críticas), inicio/cierre/reanudación de lote, dosis y calibración. Comandos **solo de consulta** (`/estado`, `/alarmas`, `/lote`, `/ayuda`), respetando S13. Solo responde a `TELEGRAM_CHAT_ID` (privado o grupo). Corre en la tarea de red del núcleo 0 con cola de 12 mensajes; anti-repetición por alarma (`TG_REPETIR_S`). Token y chat en `secrets.h` (S18). Ver [integración](../integracion-supabase-telegram.md) | 2026-11-25 | Pedido de Naghelly: conexión con Telegram. Se descartó enviarlo desde Supabase (Edge Function + webhook): agrega infraestructura y no avisaría sin Supabase. También se descartó la librería UniversalTelegramBot: ArduinoJson y HTTPClient ya bastan |
+| S24 | ~~ **Mini App de Telegram** (*propuesta, pendiente de aprobación del equipo*): página HTML/JS en `web/telegram/` que reutiliza el adaptador y la presentación del panel web, se abre desde el bot de S22 y solo lee (S13). Tramos MA-1 a MA-3 y decisiones abiertas D1 a D6 (hosting, acceso con `initData`, forma de apertura, SDK, actualización para HU-015 y enlace en los avisos) en el [plan](../mini-app-telegram-plan.md)~~ Reemplazada por S25 (2026-11-27). | 2026-11-25 | Pedido de Naghelly. Lleva el panel al mismo canal donde llegan las alarmas sin instalar otra app; complementa, no reemplaza, la app Flutter (S21) |
+| S25 | **Mini App en Vercel con acceso privado por productor.** Registro con el número compartido por el productor y vinculación mediante ID de Telegram verificado. Consulta de lotes asignados. | 2026-11-27 | Alcance aprobado. Ver [plan](../mini-app-telegram-plan.md). |
 | S23 | **Panel web conectado a Supabase** (`web/supabase.mjs`): mismo contrato que el adaptador local (S20), consulta REST con la clave pública cada **10 s** (PV-04 pide ≤ 60 s), solo GET. Configuración en `web/config.mjs` (ignorado por Git, plantilla `config.example.mjs`); sin él o con `?fuente=local` se usan los datos de prueba. Realtime queda opcional: `lotes` no está publicado y la consulta periódica cumple el criterio | 2026-11-25 | Pendiente de S20. Probado con un PostgREST simulado y Chromium; falta verificar contra el proyecto real |
 
 ## Parámetros de control (prototipo real; ajustables en `config.h`)

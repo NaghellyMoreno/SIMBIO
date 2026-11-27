@@ -1,6 +1,6 @@
 # 07 · Pendientes y preguntas abiertas
 
-**Última actualización:** 2026-11-25
+**Última actualización:** 2026-11-27
 
 Cuando una pregunta se resuelva, se registra la decisión en el documento del tema, se tacha aquí y se anota en la bitácora.
 
@@ -42,8 +42,8 @@ Cuando una pregunta se resuelva, se registra la decisión en el documento del te
 
 ## Web y app (2026-11-21, ver `contexto-app-historias-de-usuario.md`)
 - Revisar y aprobar el alcance y las historias de usuario HU-001 a HU-016.
-- Dónde se publica la web (GitHub Pages, Netlify u otra).
-- Datos públicos con la URL o inicio de sesión simple con Supabase Auth.
+- Hosting del panel reutilizado por la Mini App: Vercel (S25).
+- Acceso de productores: privado por lote asignado (S25).
 - Crear o no la tabla `mediciones_referencia` para las lecturas del laboratorio (HU-014).
 - Android para HU-001 a HU-004. Definir el mecanismo de instalación de la app Flutter. Acordar si consulta por REST o combina REST y Realtime, la frecuencia de reconciliación de lotes y la recuperación al reconectar o volver a la app. Verificar legibilidad y estados de conexión en un dispositivo y medir HU-015 una vez disponibles ambos clientes.
 
@@ -59,6 +59,8 @@ Cuando una pregunta se resuelva, se registra la decisión en el documento del te
 - ~~Compilar el firmware en Arduino IDE~~ Hecho el 2026-11-25 (04, S22). Falta crear el proyecto Supabase.
 - ~~Integrar el panel web con Supabase~~ Implementado el 2026-11-25 (04, S23). Falta verificar consultas, permisos, reconexión y actualización con el proyecto real ([pasos](../integracion-supabase-telegram.md)).
 - Crear el bot de Telegram del equipo (@BotFather), decidir si los avisos van a un grupo del equipo y probarlos en Wokwi y en el prototipo (04, S22).
+- **Mini App (S25).** Vercel y acceso privado por productor acordados. Faltan SPEC, registro y asignación de lotes, permisos de Supabase, despliegue y pruebas. Ver [plan](../mini-app-telegram-plan.md).
+- HU-015 con consulta cada 10 s puede superar los 10 s en Wokwi (registro cada 5 s): evaluar Realtime o una consulta más frecuente para la web y la Mini App (D5 del plan).
 - Decidir si Telegram avisa también los avisos amarillos o solo las alarmas críticas (`TG_AVISAR_AVISOS`). *Por ahora: avisa ambos.*
 - ~~Nombres del equipo, docente, grupo de investigación.~~ Resuelto el 2026-11-15 (ver [08](08-equipo-investigador.md)).
 - Formulación VIP: pegar la metodología d.4 de `Doc/textos/`, corregir OE1 (OD → aireación) y aplicar las correcciones de 06 en d.1 y d.2.
@@ -67,7 +69,7 @@ Cuando una pregunta se resuelva, se registra la decisión en el documento del te
 - Confirmar la duración del proyecto (cronograma supuesto de 12 meses). ~~Si la fase 3 usa uno o tres lotes~~ Resuelto: tres lotes en la formulación VIP, como se inscribió en EAiFi 13.0 (02, P14); un lote de 10 L en las materias.
 - ~~Marcar al investigador responsable con asterisco y confirmar los roles (ver 08, E4)~~ (resuelto en 08, E6).
 - Verificar las referencias pendientes de la sección c (ver 06, R3).
-- Ejecutar el piloto y llenar la Tabla 3 del artículo.
+- Completar el montaje físico y la calibración. Después, ejecutar el piloto y llenar la Tabla 3 del artículo.
 - Confirmar el calendario del montaje: con la secuencia por tramos, el lote de MM iría del 21 al 26 nov (M11 decía 19 al 24); entrega final el 27.
 - Conseguir portafusible de 1 A, dos tomas hembra aéreas y una válvula antirretorno (o montar la bomba por encima del garrafón). Precios por cotizar.
 - Definir con Óscar la dosis de melaza por lote (mL) y su dilución, para fijar `DOSIS_ABIERTA_MS` en el tramo 11.

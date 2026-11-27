@@ -22,6 +22,7 @@
 | [panel-en-vivo-matriz.md](panel-en-vivo-matriz.md) | Matriz de aceptación del panel web en vivo |
 | [panel-en-vivo-datos.md](panel-en-vivo-datos.md) | Datos de prueba, verificación del contrato y pruebas del adaptador local |
 | [panel-en-vivo-qa.md](panel-en-vivo-qa.md) | Resultados de QA independiente, pasos de reproducción y capturas |
+| [mini-app-telegram-plan.md](mini-app-telegram-plan.md) | Plan para los agentes de la Mini App de Telegram: tramos MA-1 a MA-3, decisiones abiertas, paquetes por rol y encargos |
 | [integracion-supabase-telegram.md](integracion-supabase-telegram.md) | Flujo ESP32 → Supabase → web y Telegram, puesta en marcha paso a paso, pruebas ejecutadas y seguridad |
 
 ## Otros archivos de esta carpeta

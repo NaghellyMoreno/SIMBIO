@@ -35,6 +35,7 @@ Ejecuta esta etapa al decidir una herramienta que afecte al tramo. El agente ver
 | Histórico | HU-006 y HU-009 en ambos canales, HU-007 y HU-008 en web | Lista, resumen, gráficas con huecos y eventos por lote |
 | Trazabilidad | HU-010, HU-011 y HU-013 en web | CSV paginado, completitud y persistencia de observaciones con permisos acordados |
 | Demo integrada | HU-015, web y Android | Medición Wokwi → Supabase → cada interfaz con criterio de menos de 10 s |
+| Mini App de Telegram (propuesta, S24) | MA-1: HU-001 a HU-004 y HU-015; MA-2: HU-006 y HU-009 | Panel dentro de Telegram, abierto desde el bot de avisos. Ver [plan](mini-app-telegram-plan.md) |
 
 Vincula RNF-001 a RNF-008 a los tramos donde se puedan observar. La elección de plataforma Android afecta su implementación. El hosting afecta publicación y demo final. Los fixtures permiten iniciar en local mientras se habilita Supabase. La política de acceso y persistencia de observaciones se debe resolver para HU-013. Para HU-011 confirma el redondeo y los extremos de la ventana, además de distinguir los intervalos de simulación y prototipo.
 

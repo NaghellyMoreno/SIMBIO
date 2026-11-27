@@ -2,6 +2,20 @@
 
 Entradas de la más reciente a la más antigua. Formato y obligatoriedad: ver [REGLA-documentacion-de-cambios.md](REGLA-documentacion-de-cambios.md).
 
+## 2026-11-27 · Vercel y acceso por productor en Telegram
+- **Quién:** Naghelly y Codex.
+- **Qué cambió:** se aprobó MA-1 en Vercel con registro por productor y acceso privado a lotes asignados.
+- **Documentos actualizados:** plan de Mini App, decisiones S24 y S25, y registro de pendientes.
+- **Pendiente derivado:** implementar y probar MA-1 y completar el montaje físico.
+
+## 2026-11-25 · Plan de la Mini App de Telegram
+- **Quién:** Naghelly y Claude.
+- **Qué cambió:** se agregó el plan para los agentes de una Mini App de Telegram: tramos MA-1 a MA-3, seis decisiones abiertas para `simbio_herramientas`, paquetes y archivos por rol, criterios de partida MA-01 a MA-07, riesgos y encargos para `$simbio-entrega`. No hay cambios de código.
+- **Por qué:** pedido de Naghelly de abrir el panel dentro de Telegram, desde el bot que ya envía las alarmas.
+- **Archivos afectados:** `doc/mini-app-telegram-plan.md` (nuevo), `doc/agentes-simbio.md`, `doc/README.md`.
+- **Documentos actualizados:** `decisiones/04-software-firmware-y-datos.md` (S24, propuesta) y `decisiones/07-pendientes-y-preguntas.md`.
+- **Pendiente derivado:** aprobar S24, decidir si MA-1 entra en la entrega del 2026-11-27 y ejecutar la etapa de herramientas (D1 a D6).
+
 ## 2026-11-25 · Telegram en el firmware y panel web conectado a Supabase
 - **Quién:** Naghelly y Claude.
 - **Qué cambió:** firmware 1.1.0 con `telegram.cpp`: avisos de alarmas y eventos del lote, comandos de consulta, modo de configuración que informa el chat_id y comando serie `telegram`. El panel web lee Supabase con `web/supabase.mjs` cuando existe `web/config.mjs`. Se agregaron el simulador del ESP32 para Supabase, la verificación de Supabase y la configuración de Telegram (`scripts/`). También se agregaron un PostgREST de prueba, 9 pruebas nuevas y una prueba de punta a punta en Chromium.
