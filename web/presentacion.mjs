@@ -33,7 +33,7 @@ const fechaBogota = new Intl.DateTimeFormat('es-CO', {
   hourCycle: 'h23',
 });
 
-function fecha(valor, estimada) {
+export function fecha(valor, estimada) {
   const tiempo = Date.parse(valor);
   if (!Number.isFinite(tiempo)) return noDisponible;
   const partes = Object.fromEntries(fechaBogota.formatToParts(tiempo).map(({ type, value }) => [type, value]));
@@ -85,6 +85,16 @@ const textosAlarma = [
   'Lector RFID sin respuesta',
   'pH sin calibrar',
 ];
+
+const codigosAlarma = [
+  'nivel_bajo', 'nivel_alto', 'sensor_nivel', 'temp_alta', 'sensor_temp',
+  'ph_bajo', 'temp_fuera', 'ph_alto', 'sensor_ph', 'gas_alto', 'sensor_dht',
+  'sd', 'sin_red', 'rfid', 'ph_sin_calibrar',
+];
+
+export function textoAlarma(codigo) {
+  return textosAlarma[codigosAlarma.indexOf(codigo)] ?? codigo ?? noDisponible;
+}
 
 function avisoAlarmas(mascara) {
   if (mascara == null) {

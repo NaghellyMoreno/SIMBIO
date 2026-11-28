@@ -18,8 +18,8 @@
     </a>
     <nav aria-label="Secciones del panel">
       <a class="current" href="#panel"><span data-icon="home"></span>Panel en vivo</a>
+      <a href="#historial-alarmas"><span data-icon="alert"></span>Alarmas</a>
       <div id="lectura-nav" hidden>
-        <a href="#alarmas"><span data-icon="alert"></span>Alarmas</a>
         <a href="#variables"><span data-icon="gauge"></span>Variables</a>
         <a href="#actuadores"><span data-icon="wind"></span>Actuadores</a>
       </div>
@@ -38,6 +38,7 @@
         <div>
           <h1>Panel en vivo</h1>
           <p>Monitoreo de la activación líquida de microorganismos de montaña.</p>
+          <a class="historial-acceso-movil" href="#historial-alarmas">Historial de alarmas</a>
         </div>
         <details class="demo">
           <summary>Simulación local</summary>
@@ -71,6 +72,27 @@
         <p id="freshness-status" role="status"></p>
       </div>
       <div id="snapshot"></div>
+      <section class="historial" id="historial-alarmas" aria-labelledby="titulo-historial">
+        <div class="historial-cabecera">
+          <h2 id="titulo-historial">Historial de alarmas</h2>
+          <a href="#alarmas" id="enlace-alarmas-activas" hidden>Ver alarmas activas</a>
+        </div>
+        <form id="buscar-lote-alarmas">
+          <label for="id-lote-alarmas">ID del lote</label>
+          <div class="historial-acciones">
+            <input id="id-lote-alarmas" name="lote" type="search" placeholder="MM-AAAAMMDD-HHMMSS" required>
+            <button type="submit">Buscar lote</button>
+            <button type="button" id="lote-alarmas-automatico" hidden>Usar lote automático</button>
+          </div>
+        </form>
+        <p id="lote-del-historial"></p>
+        <p id="estado-del-historial" role="status">Cargando historial…</p>
+        <ol id="eventos-del-historial" class="historial-eventos" hidden></ol>
+        <div class="historial-acciones">
+          <button type="button" id="actualizar-historial">Actualizar historial</button>
+          <button type="button" id="mas-eventos" hidden>Cargar más</button>
+        </div>
+      </section>
     </main>
   </div>
 </body>

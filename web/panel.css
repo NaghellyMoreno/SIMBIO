@@ -246,6 +246,47 @@ h1 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; line-height: 1.05;
 .empty .hero { grid-template-columns: 1fr; }
 .empty .hero h2 { margin-bottom: 8px; }
 
+.historial-acceso-movil { display: none; }
+.historial {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+  padding: clamp(14px, 3vw, 22px);
+  border: 1px solid #d5e4da;
+  border-radius: 14px;
+  background: var(--card);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.historial-cabecera, .historial-acciones { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.historial-cabecera { justify-content: space-between; }
+.historial label { display: block; margin-bottom: 5px; font-size: .85rem; font-weight: 650; }
+.historial input {
+  width: min(100%, 240px);
+  min-width: 0;
+  min-height: 40px;
+  padding: 7px 12px;
+  border: 1px solid #bacfc3;
+  border-radius: 9px;
+  color: inherit;
+  font: inherit;
+}
+.historial p:empty { display: none; }
+.historial-eventos { margin: 0; padding: 0; list-style: none; }
+.historial-eventos li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 5px 12px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-top: 1px solid #d5e4da;
+}
+.historial-eventos li span:not(.historial-tipo) { grid-column: 1 / -1; font-size: .84rem; }
+.historial-tipo { width: fit-content; padding: 3px 7px; border-radius: 5px; font-weight: 650; font-size: .79rem; }
+.historial-tipo.critical { background: var(--danger-bg); color: var(--danger); }
+.historial-tipo.warning { background: var(--warn-bg); color: var(--warn); }
+.historial-tipo.resolved { background: var(--mint); color: var(--forest); }
+
 @media (max-width: 930px) {
   .sidebar { width: 174px; padding-inline: 11px; }
   .workspace { margin-left: 174px; }
@@ -258,6 +299,7 @@ h1 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; line-height: 1.05;
   .brand strong { font-size: 1.04rem; }
   .brand small { font-size: .51rem; }
   .sidebar nav { display: none; }
+  .historial-acceso-movil { display: inline-block; margin-top: 8px; }
   .sidebar-foot { margin: 0; border: none; padding: 0; text-align: right; }
   .workspace { margin-left: 0; }
   .topbar { min-height: 44px; padding: 8px 15px; }

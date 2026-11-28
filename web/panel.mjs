@@ -1,5 +1,6 @@
 import { crearFuenteLocal, escenarios } from './datos.mjs';
 import { observarPanel } from './estado.mjs';
+import { crearHistorialAlarmas } from './historial-alarmas.mjs';
 import { avisoFrescura, icono, panelHTML } from './presentacion.mjs';
 import { configuracionValida, crearFuenteSupabase } from './supabase.mjs';
 
@@ -44,6 +45,7 @@ const avisoTiempo = document.querySelector('#freshness-notice');
 const estadoTiempo = document.querySelector('#freshness-status');
 const navegacion = document.querySelector('#lectura-nav');
 const reintentar = document.querySelector('#reintentar');
+const historial = crearHistorialAlarmas(fuente);
 let ultimaLectura = null;
 
 for (const elemento of document.querySelectorAll('[data-icon]')) {
@@ -72,6 +74,7 @@ function mostrar({ estado, snapshot }) {
   reintentar.hidden = conectado;
   navegacion.hidden = !snapshot?.lectura;
   if (conectado) contenido.innerHTML = panelHTML(snapshot);
+  historial.actualizarContexto(snapshot, estado);
   ultimaLectura = snapshot?.lectura ?? null;
   actualizarFrescura();
 }
@@ -156,13 +159,16 @@ function iniciar() {
   reloj = window.setInterval(actualizarFrescura, 1_000);
   window.addEventListener('offline', panel.reconciliar);
   window.addEventListener('online', panel.reconciliar);
+  window.addEventListener('online', historial.recuperarConexion);
 }
 
 window.addEventListener('pagehide', () => {
   panel.detener();
+  historial.detener();
   window.clearInterval(reloj);
   window.removeEventListener('offline', panel.reconciliar);
   window.removeEventListener('online', panel.reconciliar);
+  window.removeEventListener('online', historial.recuperarConexion);
 });
 window.addEventListener('pageshow', (evento) => {
   if (evento.persisted) iniciar();

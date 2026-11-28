@@ -2,6 +2,14 @@
 
 Entradas de la más reciente a la más antigua. Formato y obligatoriedad: ver [REGLA-documentacion-de-cambios.md](REGLA-documentacion-de-cambios.md).
 
+## 2026-11-28 · Historial de alarmas en el panel web
+- **Quién:** Agente de frontend de SIMBIO.
+- **Qué cambió:** el panel muestra el historial de alarmas del lote activo o último cerrado, permite consultar otro por ID y carga los eventos por páginas. Distingue carga, vacío, desconexión y error. Muestra la hora de captura en Bogotá.
+- **Por qué:** consultar la activación y resolución de alarmas junto al monitoreo en vivo.
+- **Archivos afectados:** `web/index.html`, `web/panel.mjs`, `web/panel.css`, `web/historial-alarmas.mjs` y `web/presentacion.mjs`.
+- **Documentos actualizados:** bitácora de implementación de S26.
+- **Pendiente derivado:** ejecutar la matriz integrada y verificar la consulta con Supabase real.
+
 ## 2026-11-28 · Consultas y datos de demostración para el historial de alarmas
 - **Quién:** Agente de backend de SIMBIO.
 - **Qué cambió:** la fuente REST consulta lotes por ID y pagina sus alarmas. La fuente local incorpora la misma interfaz y un escenario con varias páginas, tiempos nulos e identificadores grandes.
