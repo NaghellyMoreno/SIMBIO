@@ -12,6 +12,7 @@ export const escenarios = [
   { id: 'aviso', etiqueta: 'Aviso · Temperatura' },
   { id: 'critico', etiqueta: 'Crítica · Nivel y pH' },
   { id: 'mixto', etiqueta: 'Críticas y aviso' },
+  { id: 'historial-alarmas', etiqueta: 'Historial de alarmas · Varias páginas' },
   { id: 'alarma-desconocida', etiqueta: 'Máscara de alarma desconocida' },
   { id: 'sin-alarmas-informadas', etiqueta: 'Semáforo y alarmas no disponibles' },
   { id: 'actuadores', etiqueta: 'Actuadores · Estados alternos' },
@@ -145,10 +146,55 @@ function errorFuente(code, mensaje) {
   return Object.assign(new Error(mensaje), { code });
 }
 
+function alarmasDemostracion(lotes, escenario) {
+  const alarmas = [];
+  let siguienteId = 9007199254740969n;
+  for (const fila of lotes) {
+    const activaciones = [
+      { tipo: 'alarma_critica', detalle: 'temp_alta', t_lote_s: 0 },
+      { tipo: 'alarma_resuelta', detalle: 'temp_alta', t_lote_s: 60 },
+    ];
+    const actuales = [];
+    if (['critico', 'mixto'].includes(escenario) && fila.estado === 'activo') {
+      actuales.push(
+        { tipo: 'alarma_critica', detalle: 'nivel_bajo', t_lote_s: tiempoLoteInicial },
+        { tipo: 'alarma_critica', detalle: 'ph_bajo', t_lote_s: tiempoLoteInicial },
+      );
+    }
+    if (['aviso', 'mixto'].includes(escenario) && fila.estado === 'activo') {
+      actuales.push({ tipo: 'aviso', detalle: 'temp_fuera', t_lote_s: tiempoLoteInicial });
+    }
+    if (escenario === 'historial-alarmas' && fila.estado === 'activo') {
+      for (let i = 0; i < 48; i++) {
+        actuales.push({ tipo: i % 2 ? 'alarma_resuelta' : 'aviso', detalle: 'gas_alto', t_lote_s: 120 + Math.floor(i / 4) });
+      }
+      actuales.push(
+        { tipo: 'aviso', detalle: 'codigo_nuevo', t_lote_s: null },
+        { tipo: 'alarma_resuelta', detalle: 'codigo_nuevo', t_lote_s: null },
+      );
+    }
+    for (const evento of [...activaciones, ...actuales]) {
+      const id = String(siguienteId++);
+      alarmas.push({
+        id_cursor: id,
+        uid_evento: `DEMO-${id}`,
+        lote_id: fila.id,
+        ts: evento.t_lote_s === null || fila.inicio === null
+          ? null
+          : iso(Date.parse(fila.inicio) + evento.t_lote_s * segundo),
+        ts_estimada: fila.inicio_estimado,
+        ...evento,
+      });
+    }
+  }
+  return alarmas;
+}
+
 export function crearFuenteLocal({ escenario = 'activo', ahora = Date.now, demoraMs = 150 } = {}) {
   const observadores = new Set();
   let lotes;
   let lecturas;
+  let alarmas;
   let enLinea;
   let fallaConsulta;
   let siguienteLote;
@@ -161,6 +207,7 @@ export function crearFuenteLocal({ escenario = 'activo', ahora = Date.now, demor
   function seleccionarEscenario(id) {
     if (!escenarios.some((item) => item.id === id)) throw new RangeError(`Escenario desconocido: ${id}`);
     ({ lotes, lecturas } = construirEscenario(id, ahora()));
+    alarmas = alarmasDemostracion(lotes, id);
     enLinea = id !== 'desconectado';
     fallaConsulta = id === 'error';
     siguienteLote = 10;
@@ -170,10 +217,14 @@ export function crearFuenteLocal({ escenario = 'activo', ahora = Date.now, demor
 
   seleccionarEscenario(escenario);
 
-  async function getSnapshot() {
+  async function consultar() {
     if (demoraMs > 0) await new Promise((resolver) => setTimeout(resolver, demoraMs));
     if (!enLinea) throw errorFuente('offline', 'Fuente local desconectada');
     if (fallaConsulta) throw errorFuente('query', 'La consulta local falló');
+  }
+
+  async function getSnapshot() {
+    await consultar();
     const loteActivo = seleccionarLote(lotes, 'activo', 'inicio');
     const ultimoCerrado = loteActivo ? null : seleccionarLote(lotes, 'cerrado', 'fin');
     const lectura = seleccionarLectura(lecturas, loteActivo);
@@ -182,6 +233,29 @@ export function crearFuenteLocal({ escenario = 'activo', ahora = Date.now, demor
       ultimoCerrado: ultimoCerrado && { ...ultimoCerrado },
       lectura: lectura && { ...lectura },
     };
+  }
+
+  async function getLotePorId(id) {
+    await consultar();
+    const fila = lotes.find((lote) => lote.id === id);
+    return fila ? { ...fila } : null;
+  }
+
+  async function getPaginaAlarmas(loteId, cursor = null) {
+    await consultar();
+    const filas = alarmas.filter((fila) => fila.lote_id === loteId);
+    let inicio = 0;
+    if (cursor !== null) {
+      const indice = filas.findIndex((fila) => fila.id_cursor === cursor.idCursor && fila.t_lote_s === cursor.tiempoLote);
+      if (cursor.loteId !== loteId || indice < 0) throw errorFuente('query', 'Cursor del historial no válido para el lote');
+      inicio = indice + 1;
+    }
+    const eventos = filas.slice(inicio, inicio + 25).map((fila) => ({ ...fila }));
+    const ultimo = eventos.at(-1);
+    const cursorSiguiente = filas.length > inicio + eventos.length
+      ? { loteId, idCursor: ultimo.id_cursor, tiempoLote: ultimo.t_lote_s }
+      : null;
+    return { eventos, cursorSiguiente };
   }
 
   function subscribe(onChange) {
@@ -243,6 +317,6 @@ export function crearFuenteLocal({ escenario = 'activo', ahora = Date.now, demor
     invalidar();
   }
 
-  return { getSnapshot, subscribe, seleccionarEscenario, publicarLectura, reenviarLectura, iniciarLote,
+  return { getSnapshot, subscribe, getLotePorId, getPaginaAlarmas, seleccionarEscenario, publicarLectura, reenviarLectura, iniciarLote,
     cerrarLote, cambiarConexion, simularError };
 }

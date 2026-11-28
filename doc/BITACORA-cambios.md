@@ -2,6 +2,14 @@
 
 Entradas de la más reciente a la más antigua. Formato y obligatoriedad: ver [REGLA-documentacion-de-cambios.md](REGLA-documentacion-de-cambios.md).
 
+## 2026-11-28 · Consultas y datos de demostración para el historial de alarmas
+- **Quién:** Agente de backend de SIMBIO.
+- **Qué cambió:** la fuente REST consulta lotes por ID y pagina sus alarmas. La fuente local incorpora la misma interfaz y un escenario con varias páginas, tiempos nulos e identificadores grandes.
+- **Por qué:** permitir consultar cuándo se activó y resolvió una alarma de un lote activo o cerrado.
+- **Archivos afectados:** `web/supabase.mjs`, `web/datos.mjs` y `web/tests/supabase-alarmas.test.mjs`.
+- **Documentos actualizados:** `historial-alarmas-spec.md` y `decisiones/04-software-firmware-y-datos.md` (S26).
+- **Pendiente derivado:** verificar la interfaz integrada y el acceso con Supabase real.
+
 ## 2026-11-27 · Commits e integración a main por agentes
 - **Quién:** Naghelly y Codex.
 - **Qué cambió:** se documentó la autorización para que los agentes registren sus cambios y el coordinador o su delegado integre tramos autorizados a main con evidencia de QA.
