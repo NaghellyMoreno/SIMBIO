@@ -41,3 +41,23 @@ QA ejecutado debe registrar por separado el resultado con fixtures, la regresió
 **Reproducción.** Ejecutar `node doc/qa/historial-alarmas/navegador.cjs` desde la raíz con Playwright y Chromium disponibles. Se pueden indicar sus rutas con `PLAYWRIGHT_MODULE` y `CHROMIUM_BIN`. El guion abre un servidor local en el puerto 8936 y comprueba la paginación, el ancho móvil, la búsqueda y el fallo de conexión.
 
 **Dictamen PENDIENTE.** Los recorridos ejecutados pasaron y se comprobó la lectura del historial en Supabase real. Quedan los recorridos parciales de la matriz y la paginación en Supabase real con un lote de más de 25 alarmas.
+
+## Ampliación de QA integrado
+
+**Revisión de producto** `f9b8764`. **Entorno** macOS, Chromium 159.0.8154.6 con Playwright y respuestas REST controladas. Ejecutar `node doc/qa/historial-alarmas/contrato-navegador.cjs` desde la raíz. El servidor local escucha en el puerto 8938.
+
+| Caso | Dictamen local | Evidencia observada |
+|---|---|---|
+| HA-01 | PASA | Una crítica activa de nivel bajo permanece en la sección de estado. El historial del mismo lote muestra la resolución de temperatura y el estado activo no la incluye. |
+| HA-02 | PASA | Durante la selección manual de B, el panel cambia el activo de A a D y el historial conserva solo B. Al volver a automático se muestran D y sus eventos. Al cerrar D conserva el mismo historial con contexto de lote cerrado. |
+| HA-03 | PASA | El fixture incluye un evento de otro lote, uno con lote nulo, una dosis y un cierre. La consulta por A solo muestra la resolución registrada. La prueba anterior con el lote real cubrió los tres tipos. |
+| HA-04 | PASA | Con 24 y 25 filas no aparece «Cargar más». Con 26 aparece, se recorre con teclado y la última fila queda visible. La solicitud usa el cursor exacto `9007199254740993`. La prueba de 52 filas y el caso del cursor con tiempo nulo complementan los límites. |
+| HA-05 | PASA | La captura `2026-11-28T03:30:00Z` se muestra como fecha del 27 de noviembre en Bogotá, marcada estimada, y el tiempo de lote permanece en 0 s. La prueba anterior cubrió el código desconocido y los datos no disponibles. |
+| HA-06 | PASA | La ficha de A queda en carga mientras se retiene su respuesta. Tras seleccionar B, la respuesta tardía de A no sustituye la única fila de B. Un fallo de red y un HTTP 403 se distinguen, conservan la fila como anterior y permiten recuperarla. |
+| HA-07 | PASA | La fuente sin lotes, el lote sin eventos y el ID inexistente muestran tres mensajes distintos. Un fallo de red conserva su mensaje propio. |
+| HA-08 | PASA | En 360 px se comprueba búsqueda con Tab y Enter, carga de página con Enter, ausencia de desborde y rótulo de gas cualitativo. La traza REST exige GET y la clave de lectura del fixture. PV-09 cubre la visibilidad del foco. |
+| HA-09 | PASA | Para un activo y un cerrado se cargan dos páginas, se inserta antes del cursor una resolución con UID repetido y se actualiza. La primera consulta vuelve sin cursor, la resolución queda primera en la lista y aparece una sola vez al recorrer las 27 filas. |
+
+**Supabase real.** La consulta de solo lectura encontró un único lote, `MM-20261128-072126`, con 23 alarmas. La proyección, la selección por lote y el acceso con la clave pública pasaron en la consulta anterior. **Paginación real NO EJECUTADA** por falta de un lote autorizado con al menos 26 alarmas. El guion local valida las consultas y el comportamiento visible en ese límite.
+
+**Dictamen RECOMIENDA INTEGRAR** para el alcance del historial. Pasaron HA-01 a HA-09 con respuestas controladas, las regresiones anteriores y la lectura contra Supabase real. Queda por ejecutar la paginación contra Supabase cuando exista un lote con suficientes eventos.
