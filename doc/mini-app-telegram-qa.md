@@ -22,6 +22,15 @@ Ejecuté las pruebas con Node 24.22.3, PostgreSQL local desechable y Chromium en
 - `node --test server/telegram/tests/*.test.mjs web/telegram/*.test.mjs web/tests/*.test.mjs` pasó **22 de 22**, con permiso de escucha en localhost para las cuatro pruebas del adaptador REST. El primer intento en sandbox recibió `listen EPERM` y se repitió con el permiso local.
 - PostgreSQL local pasó al aplicar `supabase/esquema.sql`, `supabase/ma1-privado.sql` y `server/telegram/tests/privacidad.sql` en una base desechable con roles `anon`, `authenticated` y `service_role`, publicación `supabase_realtime` y `ON_ERROR_STOP=1`. La última transacción de prueba terminó con `DO` y `ROLLBACK`.
 - `node scripts/empaquetar-ma1.mjs` pasó. `node doc/qa/mini-app/navegador.cjs` pasó en Chromium con Playwright disponible mediante `PLAYWRIGHT_MODULE` y `CHROMIUM_BIN`. El script intercepta todas las solicitudes y prueba el artefacto local. No usa la API real.
-- En la regresión general, pasaron las 13 pruebas de `web/tests`. Las matrices de navegador PV/SB completas quedan NO EJECUTADAS en este informe. El intento de sus guiones sin indicar la ubicación de Playwright terminó en `MODULE_NOT_FOUND`.
+## Regresión del panel general
+
+Pasaron las 13 pruebas de `web/tests` en la ejecución local. La regresión de navegador se completó sobre `71b0d36`, que conserva el código de producto de `0ffa52b`. Usé Chromium 159.0.8154.6 y una copia temporal de Git para conservar las capturas de referencia. En esa copia, el guion PV y el servidor estático usaron el puerto local 18976.
+
+| Matriz | Resultado | Evidencia observada |
+|---|---|---|
+| PV-01 a PV-10 · `node doc/qa/panel-en-vivo/matriz.cjs` | 10 de 10 PASA | Los dos recorridos de publicación a render tomaron 157 y 156 ms con la fuente local. También pasaron el cierre, las alarmas, las transiciones, la recuperación y la vista de 360 px. |
+| SB-01 a SB-10 · `node doc/qa/panel-supabase/e2e.mjs` | 10 de 10 PASA | El panel consumió PostgREST simulado y mostró el inicio, las lecturas, la alarma, el atraso, el cierre y la desconexión. El navegador consultó solo el origen local. |
+
+Los tiempos de PV-04 miden el flujo del panel con su fuente local. La medición de HU-015 sigue pendiente en Wokwi y Telegram.
 
 La aceptación requiere bot de pruebas, Vercel, Supabase privado y Wokwi. Antes de productores reales hace falta repetir el aislamiento en ese entorno.
