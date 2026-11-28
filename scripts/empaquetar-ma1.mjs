@@ -14,3 +14,7 @@ for (const entrada of await readdir(app, { withFileTypes: true })) {
 for (const dependencia of ['estado.mjs', 'presentacion.mjs', 'panel.css']) {
   await copyFile(join('web', dependencia), join(salida, 'web', dependencia))
 }
+
+const marca = 'diseno/marca';
+await mkdir(join(salida, marca), { recursive: true });
+await copyFile(join(marca, 'simbio_icono_app.png'), join(salida, marca, 'simbio_icono_app.png'));

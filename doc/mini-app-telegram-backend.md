@@ -39,3 +39,16 @@ Para retirar un lote, elimina su fila de `ma1_privado.asignaciones`. Para suspen
 - `node --test server/telegram/tests/*.test.mjs` cubre validación del dato firmado, sesión, errores, vinculación y contrato de ingesta.
 - En PostgreSQL de pruebas, ejecuta `server/telegram/tests/privacidad.sql` después de las migraciones. Las verificaciones se deshacen al terminar.
 - Queda por ejecutar la aceptación contra Telegram, Vercel y Supabase privados de prueba y medir la cadena de Wokwi. [Plan MA-1](mini-app-telegram-plan.md)
+
+## Interfaz de prueba
+
+Configura el menú del bot de prueba para abrir `/web/telegram/` del dominio del despliegue. Abrir esa página en un navegador normal muestra cómo entrar desde Telegram. El cliente carga el SDK oficial y consulta las funciones del mismo origen.
+
+Verificación local del cliente con el SDK y las respuestas simuladas:
+
+```sh
+node --test web/telegram/*.test.mjs
+node scripts/empaquetar-ma1.mjs
+```
+
+El artefacto de Vercel se genera en `.vercel/ma1-public/`. Las pruebas simuladas cubren apertura externa, consentimiento cancelado, reconexión, suspensión y respuestas tardías. La validación visual y el flujo completo con Telegram real quedan en QA integrado.
