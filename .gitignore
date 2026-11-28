@@ -19,3 +19,6 @@ __pycache__/
 
 # Configuración local del panel web (URL y clave de Supabase)
 /web/config.mjs
+
+# Archivos locales de Vercel
+/.vercel/

@@ -2,6 +2,14 @@
 
 Entradas de la más reciente a la más antigua. Formato y obligatoriedad: ver [REGLA-documentacion-de-cambios.md](REGLA-documentacion-de-cambios.md).
 
+## 2026-11-28 · Backend privado de MA-1
+- **Quién:** agente backend SIMBIO.
+- **Qué cambió:** API de sesión, registro, webhook y telemetría autorizada, migración de Supabase privado, proxy de ingesta Wokwi y empaquetado de Vercel.
+- **Por qué:** verificar acceso por productor con cuentas y lotes de prueba.
+- **Archivos afectados:** `api/telegram/`, `server/telegram/`, `supabase/ma1-privado.sql`, `vercel.json`, `scripts/empaquetar-ma1.mjs`.
+- **Documentos actualizados:** `decisiones/04-software-firmware-y-datos.md` (S27) y `mini-app-telegram-backend.md`.
+- **Pendiente derivado:** aceptar el flujo en Telegram, Vercel y Supabase de prueba y medir HU-015 con Wokwi.
+
 ## 2026-11-27 · Commits e integración a main por agentes
 - **Quién:** Naghelly y Codex.
 - **Qué cambió:** se documentó la autorización para que los agentes registren sus cambios y el coordinador o su delegado integre tramos autorizados a main con evidencia de QA.
