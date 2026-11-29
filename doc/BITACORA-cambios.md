@@ -2,6 +2,13 @@
 
 Entradas de la más reciente a la más antigua. Formato y obligatoriedad: ver [REGLA-documentacion-de-cambios.md](REGLA-documentacion-de-cambios.md).
 
+## 2026-11-29 · Build de Vercel para el panel web
+- **Quién:** Codex.
+- **Qué cambió:** el proyecto con raíz `web/` tiene su propia configuración de Vercel y genera un artefacto estático con el panel y su logo. El build genera `config.mjs` a partir de `SIMBIO_WEB_SUPABASE_URL` y `SIMBIO_WEB_SUPABASE_PUBLISHABLE_KEY`; si ambas faltan, el panel funciona en modo de demostración.
+- **Por qué:** evitar que el proyecto web ejecute el empaquetador de la Mini App.
+- **Archivos afectados:** `web/vercel.json`, `web/empaquetar-web.mjs` y `.gitignore`.
+- **Pendiente derivado:** verificar el despliegue en Vercel con raíz `web/` y acceso a los archivos del repositorio fuera de esa raíz.
+
 ## 2026-11-28 · Historial de alarmas en el panel web
 - **Quién:** Agente de frontend de SIMBIO.
 - **Qué cambió:** el panel muestra el historial de alarmas del lote activo o último cerrado, permite consultar otro por ID y carga los eventos por páginas. Distingue carga, vacío, desconexión y error. Muestra la hora de captura en Bogotá.
