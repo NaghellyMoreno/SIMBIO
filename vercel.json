@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node scripts/empaquetar-ma1.mjs",
+  "outputDirectory": ".vercel/ma1-public",
+  "rewrites": [
+    {
+      "source": "/rest/v1/:tabla(lotes|lecturas|eventos)",
+      "destination": "/api/telegram/ingesta?tabla=:tabla"
+    }
+  ]
+}

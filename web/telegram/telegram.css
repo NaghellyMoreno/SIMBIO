@@ -1,0 +1,36 @@
+main {
+  width: min(100%, 880px);
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.app-header {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 8px 0 20px;
+}
+
+.app-header img { border-radius: 10px; }
+.app-header h1 { font-size: clamp(1.2rem, 4vw, 1.6rem); }
+.registro { display: grid; gap: 14px; justify-items: start; }
+#reintentar { margin-bottom: 16px; }
+
+:root[data-tema="oscuro"] {
+    color-scheme: dark;
+    --bg: #14251f;
+    --card: #1f352d;
+    --text: #edf7ef;
+    --muted: #bfdbca;
+    --border: #486759;
+    --forest: #b9f2d3;
+    --deep: #1b3831;
+    --mint: #263c31;
+    --warn: #ffcd87;
+    --warn-bg: #3a2c1e;
+    --danger: #ffc0b8;
+    --danger-bg: #432a27;
+    --ok: #a2e4bd;
+}
+
+[data-tema="oscuro"] .hero { background: #10463d; }

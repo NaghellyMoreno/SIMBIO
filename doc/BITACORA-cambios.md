@@ -18,6 +18,22 @@ Entradas de la más reciente a la más antigua. Formato y obligatoriedad: ver [R
 - **Documentos actualizados:** `historial-alarmas-spec.md` y `decisiones/04-software-firmware-y-datos.md` (S26).
 - **Pendiente derivado:** verificar la interfaz integrada y el acceso con Supabase real.
 
+## 2026-11-28 · Interfaz privada de MA-1
+- **Quién:** agente frontend SIMBIO.
+- **Qué cambió:** se incorporó el panel privado en Telegram con consulta de lotes asignados, consentimiento de contacto, estados de acceso y retiro de datos al perder la autorización. El paquete de Vercel incorpora la marca de SIMBIO y los recursos compartidos del panel.
+- **Por qué:** mostrar el lote asignado al productor desde el bot de prueba.
+- **Archivos afectados:** `web/telegram/`, `scripts/empaquetar-ma1.mjs`.
+- **Documentos actualizados:** `decisiones/04-software-firmware-y-datos.md` (S28), `mini-app-telegram-backend.md`.
+- **Pendiente derivado:** QA integrado en Telegram, Vercel y Supabase privado y medición en Wokwi.
+
+## 2026-11-28 · Backend privado de MA-1
+- **Quién:** agente backend SIMBIO.
+- **Qué cambió:** API de sesión, registro, webhook y telemetría autorizada, migración de Supabase privado, proxy de ingesta Wokwi y empaquetado de Vercel.
+- **Por qué:** verificar acceso por productor con cuentas y lotes de prueba.
+- **Archivos afectados:** `api/telegram/`, `server/telegram/`, `supabase/ma1-privado.sql`, `vercel.json`, `scripts/empaquetar-ma1.mjs`.
+- **Documentos actualizados:** `decisiones/04-software-firmware-y-datos.md` (S27) y `mini-app-telegram-backend.md`.
+- **Pendiente derivado:** aceptar el flujo en Telegram, Vercel y Supabase de prueba y medir HU-015 con Wokwi.
+
 ## 2026-11-27 · Commits e integración a main por agentes
 - **Quién:** Naghelly y Codex.
 - **Qué cambió:** se documentó la autorización para que los agentes registren sus cambios y el coordinador o su delegado integre tramos autorizados a main con evidencia de QA.

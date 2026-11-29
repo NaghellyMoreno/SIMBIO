@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Panel privado · SIMBIO</title>
+  <link rel="stylesheet" href="../panel.css">
+  <link rel="stylesheet" href="telegram.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="app-header">
+      <img src="../../diseno/marca/simbio_icono_app.png" width="40" height="40" alt="">
+      <h1>Panel privado de SIMBIO</h1>
+    </header>
+    <p id="estado" class="notice" role="status">Abriendo el panel…</p>
+    <section id="registro" class="notice registro" hidden>
+      <p>Comparte tu propio teléfono de Telegram con SIMBIO para vincular tu cuenta. El equipo revisará la solicitud y asignará los lotes que podrás consultar.</p>
+      <button id="compartir" type="button">Compartir mi teléfono</button>
+    </section>
+    <button id="reintentar" type="button" hidden>Reintentar</button>
+    <p id="frescura" class="notice warning" role="status" hidden></p>
+    <div id="snapshot"></div>
+  </main>
+</body>
+</html>
