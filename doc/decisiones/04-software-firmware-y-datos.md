@@ -1,6 +1,6 @@
 # 04 · Software: firmware, simulación, base de datos y frontend
 
-**Estado:** vigente · **Última actualización:** 2026-11-28
+**Estado:** vigente · **Última actualización:** 2026-11-29
 **Componentes:** [firmware y simulación](../../Simulacion/README.md), [esquema Supabase](../../supabase/esquema.sql) y [diseño de interfaz](../../diseno/).
 
 ## Decisiones
@@ -33,6 +33,7 @@
 | S26 | **Historial de alarmas por lote en el panel web.** La fuente consulta avisos, críticas y resoluciones de `eventos` por lote, con páginas de 25 y cursor por tiempo del lote e ID. El identificador bigint se proyecta como texto decimal para conservar su precisión. La fuente local implementa el mismo contrato. | 2026-11-28 | Cubre el subconjunto de alarmas de HU-008 y conserva la vista HU-002. Ver [SPEC](../historial-alarmas-spec.md). |
 | S27 | **Backend de prueba privado para MA-1**. Vercel valida sesiones de Telegram y consultas por asignación. Supabase dedicado retira el acceso público a la telemetría y Wokwi escribe mediante un proxy con clave propia. | 2026-11-28 | Permite probar dos productores y el webhook sin cambiar el bot ni el Supabase académico. Ver [guía del backend](../mini-app-telegram-backend.md). |
 | S28 | **Cliente de prueba de MA-1**. El panel privado usa el SDK oficial, la API del mismo origen y una sesión en memoria. Consulta cada 2,5 s mientras está visible y retira la telemetría cuando vence la sesión o se pierde el acceso. | 2026-11-28 | Reutiliza la presentación web y distingue consentimiento, aprobación, desconexión y datos anteriores. |
+| S29 | **Supabase compartido entre el panel web y MA-1.** La web se reserva a cuentas Supabase Auth del equipo SIMBIO autorizadas por UUID y con acceso de solo lectura mediante RLS. La Mini App conserva lotes asignados por productor y se destina a `@ProyectoSIMBIO_bot`. | 2026-11-29 | Decisión de Naghelly. La recepción de contactos debe coordinarse con `getUpdates` antes de activar el webhook. Ver [SPEC](../web-supabase-compartido-spec.md). |
 | S23 | **Panel web conectado a Supabase** (`web/supabase.mjs`): mismo contrato que el adaptador local (S20), consulta REST con la clave pública cada **10 s** (PV-04 pide ≤ 60 s), solo GET. Configuración en `web/config.mjs` (ignorado por Git, plantilla `config.example.mjs`); sin él o con `?fuente=local` se usan los datos de prueba. Realtime queda opcional: `lotes` no está publicado y la consulta periódica cumple el criterio | 2026-11-25 | Pendiente de S20. Probado con un PostgREST simulado y Chromium; falta verificar contra el proyecto real |
 
 ## Parámetros de control (prototipo real; ajustables en `config.h`)

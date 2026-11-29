@@ -22,7 +22,7 @@ function mostrarEvento(evento) {
   return fila;
 }
 
-export function crearHistorialAlarmas(fuente) {
+export function crearHistorialAlarmas(fuente, signal) {
   const buscar = document.querySelector('#buscar-lote-alarmas');
   const idInput = document.querySelector('#id-lote-alarmas');
   const automatico = document.querySelector('#lote-alarmas-automatico');
@@ -116,16 +116,16 @@ export function crearHistorialAlarmas(fuente) {
     idManual = id;
     automatico.hidden = false;
     consultar({ cambiarLote: cambio });
-  });
+  }, { signal });
   automatico.addEventListener('click', () => {
     idManual = null;
     idInput.value = '';
     idInput.focus();
     automatico.hidden = true;
     consultar({ cambiarLote: true });
-  });
-  actualizar.addEventListener('click', () => consultar());
-  mas.addEventListener('click', () => consultar({ paginaSiguiente: true }));
+  }, { signal });
+  actualizar.addEventListener('click', () => consultar(), { signal });
+  mas.addEventListener('click', () => consultar({ paginaSiguiente: true }), { signal });
 
   return {
     actualizarContexto(snapshot, estadoPanel) {
@@ -149,6 +149,15 @@ export function crearHistorialAlarmas(fuente) {
     },
     recuperarConexion() {
       if (fallo) consultar();
+    },
+    limpiar() {
+      idInput.value = '';
+      automatico.hidden = true;
+      enlaceActivas.hidden = true;
+      estado.textContent = 'Cargando historial…';
+      mas.hidden = true;
+      mostrarPagina([], true);
+      rotular(null);
     },
     detener() {
       revision += 1;

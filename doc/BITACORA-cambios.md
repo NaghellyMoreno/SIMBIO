@@ -2,6 +2,14 @@
 
 Entradas de la más reciente a la más antigua. Formato y obligatoriedad: ver [REGLA-documentacion-de-cambios.md](REGLA-documentacion-de-cambios.md).
 
+## 2026-11-29 · Acceso web del equipo a la base compartida con Telegram
+- **Quién:** Naghelly y Codex.
+- **Qué cambió:** se implementó el modo web de equipo con Supabase Auth, permisos de lectura por membresía y revocación de sesión. Telegram conserva el acceso por lote asignado en la misma base.
+- **Por qué:** alimentar los dos paneles desde una misma ingesta y restringir el acceso según el canal.
+- **Archivos afectados:** `web/`, `supabase/web-equipo.sql`, `supabase/web-equipo-pruebas.sql` y `server/telegram/tests/privacidad.sql`.
+- **Documentos actualizados:** `web-supabase-compartido-spec.md`, `web-supabase-compartido-matriz.md` y decisión S29.
+- **Pendiente derivado:** comprobar el despliegue y coordinar la recepción de contactos de `@ProyectoSIMBIO_bot` con el firmware.
+
 ## 2026-11-29 · Build de Vercel para el panel web
 - **Quién:** Codex.
 - **Qué cambió:** el proyecto con raíz `web/` tiene su propia configuración de Vercel y genera un artefacto estático con el panel y su logo. El build genera `config.mjs` a partir de `SIMBIO_WEB_SUPABASE_URL` y `SIMBIO_WEB_SUPABASE_PUBLISHABLE_KEY`; si ambas faltan, el panel funciona en modo de demostración.

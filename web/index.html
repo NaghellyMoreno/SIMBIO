@@ -10,6 +10,18 @@
   <script type="module" src="panel.mjs"></script>
 </head>
 <body>
+  <section class="acceso-equipo" id="acceso-equipo" aria-labelledby="titulo-acceso" hidden>
+    <h1 id="titulo-acceso">Acceso del equipo SIMBIO</h1>
+    <form id="formulario-acceso">
+      <label for="correo-equipo">Correo electrónico</label>
+      <input id="correo-equipo" name="correo" type="email" autocomplete="username" required>
+      <label for="clave-equipo">Contraseña</label>
+      <input id="clave-equipo" name="contrasena" type="password" autocomplete="current-password" required>
+      <button type="submit">Iniciar sesión</button>
+    </form>
+    <p id="estado-acceso" role="status"></p>
+  </section>
+  <div id="vista-panel" hidden>
   <a class="skip" href="#panel">Ir al panel</a>
   <aside class="sidebar">
     <a class="brand" href="#panel">
@@ -31,6 +43,7 @@
     <header class="topbar">
       <span class="breadcrumb">Operación <span aria-hidden="true">/</span> <strong>Monitoreo</strong></span>
       <span class="source-label"><span class="dot" aria-hidden="true"></span> Datos de prueba</span>
+      <button id="cerrar-sesion" type="button" hidden>Cerrar sesión</button>
     </header>
 
     <main id="panel" tabindex="-1">
@@ -94,6 +107,7 @@
         </div>
       </section>
     </main>
+  </div>
   </div>
 </body>
 </html>

@@ -8,4 +8,5 @@
 export const supabase = {
   url: '',
   clave: '',
+  acceso: 'clasico', // equipo exige inicio de sesión y web_puede_leer().
 };

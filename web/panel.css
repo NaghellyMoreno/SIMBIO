@@ -318,3 +318,11 @@ h1 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; line-height: 1.05;
   .metric-value small { font-size: .72rem; }
   .notice { flex-wrap: wrap; padding-inline: 10px; }
 }
+
+.acceso-equipo {
+  max-width: 420px;
+  margin: 5vh auto;
+  padding: 24px;
+}
+.acceso-equipo form { display: grid; gap: 12px; }
+.acceso-equipo input { min-width: 0; padding: 10px; font: inherit; }

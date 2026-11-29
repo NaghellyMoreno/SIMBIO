@@ -1,4 +1,5 @@
 -- Ejecutar tras esquema.sql y ma1-privado.sql en una base local de prueba.
+-- En la base compartida, web-equipo-pruebas.sql verifica el filtro RLS.
 begin;
 
 do $$
@@ -6,7 +7,9 @@ declare
   resultado jsonb;
 begin
   if has_table_privilege('anon', 'public.lotes', 'SELECT')
-     or has_table_privilege('authenticated', 'public.ultima_lectura', 'SELECT')
+     or (to_regprocedure('public.web_puede_leer()') is null
+         and has_table_privilege('authenticated', 'public.ultima_lectura', 'SELECT'))
+     or has_function_privilege('authenticated', 'public.ma1_snapshot(text,text)', 'EXECUTE')
      or has_function_privilege('anon', 'public.ma1_snapshot(text,text)', 'EXECUTE') then
     raise exception 'Acceso directo inesperado';
   end if;

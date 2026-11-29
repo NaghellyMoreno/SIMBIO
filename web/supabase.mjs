@@ -34,6 +34,7 @@ export function configuracionValida(config) {
 export function crearFuenteSupabase({
   url,
   clave,
+  tokenSesion,
   intervaloMs = 10_000,
   tiempoMaxMs = 10_000,
   fetch: pedir = globalThis.fetch.bind(globalThis),
@@ -42,7 +43,8 @@ export function crearFuenteSupabase({
   if (!configuracionValida({ url, clave })) throw new TypeError('URL o clave de Supabase no válidas');
   const base = `${url.replace(/\/+$/, '')}/rest/v1/`;
   const encabezados = { apikey: clave, Accept: 'application/json' };
-  if (clave.startsWith('eyJ')) encabezados.Authorization = `Bearer ${clave}`;   // clave anon clásica (JWT)
+  if (tokenSesion) encabezados.Authorization = `Bearer ${tokenSesion}`;
+  else if (clave.startsWith('eyJ')) encabezados.Authorization = `Bearer ${clave}`;
 
   async function consultarFilas(recurso, parametros) {
     const direccion = `${base}${recurso}?${new URLSearchParams({ select: '*', limit: '1', ...parametros })}`;
