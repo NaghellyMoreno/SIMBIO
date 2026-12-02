@@ -35,3 +35,11 @@ Consulta la [matriz de aceptación](doc/panel-en-vivo-matriz.md), el [informe de
 ## Firmware y requisitos
 
 Para ejecutar Wokwi, sigue la [guía de simulación](Simulacion/README.md). Para consultar una historia desde la raíz, ejecuta `python3 scripts/contexto.py HU-001`.
+
+## Prototipo en Vercel y Telegram
+
+1. En Vercel, usa el proyecto del panel con rama `main` y raíz `web/`. Activa **Include source files outside of the Root Directory** para empaquetar el logo y configura `SIMBIO_WEB_ACCESS=clasico`.
+2. Para abrir la demostración con datos ficticios, deja vacías `SIMBIO_WEB_SUPABASE_URL` y `SIMBIO_WEB_SUPABASE_PUBLISHABLE_KEY`. Para lecturas en vivo, configura ambas con la URL y clave pública de la base académica de prototipo. El esquema académico también concede permisos de escritura a la clave pública usada por el firmware.
+3. Cuando la portada HTTPS esté disponible, configura **Main Mini App** de `@ProyectoSIMBIO_bot` en BotFather con esa misma URL y el sufijo `/?telegram=1`. El panel se abre desde el perfil del bot o mediante [el enlace directo](https://t.me/ProyectoSIMBIO_bot?startapp) una vez activado. Esta apertura funciona con el mecanismo actual de comandos del firmware y prescinde de un webhook.
+
+[Contrato y pruebas de aceptación](doc/prototipo-acceso-directo-spec.md) · [Configuración de Mini Apps](https://core.telegram.org/bots/webapps#launching-the-main-mini-app).

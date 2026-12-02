@@ -20,6 +20,14 @@ if (modoEquipo && (!demoSolicitada || !configValida)) {
   abrirPanel(demoSolicitada || !configValida ? null : supabase);
 }
 
+if (parametros.get('telegram') === '1') {
+  const sdk = document.createElement('script');
+  sdk.src = 'https://telegram.org/js/telegram-web-app.js';
+  sdk.async = true;
+  sdk.addEventListener('load', () => window.Telegram?.WebApp?.ready(), { once: true });
+  document.head.append(sdk);
+}
+
 function abrirPanel(configSupabase, validarSesion, retirarAcceso) {
   const modoLocal = !configSupabase;
   const eventos = new AbortController();

@@ -42,8 +42,8 @@ Cuando una pregunta se resuelva, se registra la decisión en el documento del te
 
 ## Web y app (2026-11-21, ver `contexto-app-historias-de-usuario.md`)
 - Revisar y aprobar el alcance y las historias de usuario HU-001 a HU-016.
-- Hosting del panel reutilizado por la Mini App: Vercel (S25).
-- Acceso de productores: privado por lote asignado (S25).
+- El panel web en Vercel sirve también como Mini App de Telegram (S30).
+- Durante el prototipo, el panel abre directamente desde la web y Telegram (S30).
 - Crear o no la tabla `mediciones_referencia` para las lecturas del laboratorio (HU-014).
 - Android para HU-001 a HU-004. Definir el mecanismo de instalación de la app Flutter. Acordar si consulta por REST o combina REST y Realtime, la frecuencia de reconciliación de lotes y la recuperación al reconectar o volver a la app. Verificar legibilidad y estados de conexión en un dispositivo y medir HU-015 una vez disponibles ambos clientes.
 
@@ -59,7 +59,7 @@ Cuando una pregunta se resuelva, se registra la decisión en el documento del te
 - ~~Compilar el firmware en Arduino IDE~~ Hecho el 2026-11-25 (04, S22). Falta crear el proyecto Supabase.
 - ~~Integrar el panel web con Supabase~~ Implementado el 2026-11-25 (04, S23). Falta verificar consultas, permisos, reconexión y actualización con el proyecto real ([pasos](../integracion-supabase-telegram.md)).
 - Crear el bot de Telegram del equipo (@BotFather), decidir si los avisos van a un grupo del equipo y probarlos en Wokwi y en el prototipo (04, S22).
-- **Mini App (S25).** Vercel y acceso privado por productor acordados. Faltan SPEC, registro y asignación de lotes, permisos de Supabase, despliegue y pruebas. Ver [plan](../mini-app-telegram-plan.md).
+- **Mini App de prototipo (S30).** Verificar el despliegue del panel público en Vercel, configurar la Mini App principal en BotFather y validar apertura, datos y comandos en Telegram. Ver [SPEC](../prototipo-acceso-directo-spec.md).
 - HU-015 con consulta cada 10 s puede superar los 10 s en Wokwi (registro cada 5 s): evaluar Realtime o una consulta más frecuente para la web y la Mini App (D5 del plan).
 - Decidir si Telegram avisa también los avisos amarillos o solo las alarmas críticas (`TG_AVISAR_AVISOS`). *Por ahora: avisa ambos.*
 - ~~Nombres del equipo, docente, grupo de investigación.~~ Resuelto el 2026-11-15 (ver [08](08-equipo-investigador.md)).

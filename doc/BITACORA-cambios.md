@@ -2,6 +2,14 @@
 
 Entradas de la más reciente a la más antigua. Formato y obligatoriedad: ver [REGLA-documentacion-de-cambios.md](REGLA-documentacion-de-cambios.md).
 
+## 2026-12-01 · Acceso directo al prototipo desde la web y Telegram
+- **Quién:** Naghelly y Codex.
+- **Qué cambió:** la Mini App principal usa el panel web académico y abre sin inicio de sesión ni registro. La URL con `?telegram=1` avisa a Telegram cuando el panel está listo.
+- **Por qué:** abrir el prototipo desde el perfil del bot y desde el navegador con la misma fuente.
+- **Archivos afectados:** `web/panel.mjs` y `README.md`.
+- **Documentos actualizados:** `prototipo-acceso-directo-spec.md` y decisiones S25, S29 y S30.
+- **Pendiente derivado:** verificar Vercel, configurar BotFather y probar el recorrido en Telegram con una fuente de prototipo.
+
 ## 2026-11-29 · Acceso web del equipo a la base compartida con Telegram
 - **Quién:** Naghelly y Codex.
 - **Qué cambió:** se implementó el modo web de equipo con Supabase Auth, permisos de lectura por membresía y revocación de sesión. Telegram conserva el acceso por lote asignado en la misma base.
